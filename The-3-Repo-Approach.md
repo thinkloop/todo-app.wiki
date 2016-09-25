@@ -2,13 +2,33 @@ UI's have two distinct parts:
 * **display**: components, html elements, layout, style, etc.
 * **data**: text, labels, event handlers, class names, properties
 
-Data populate displays and allows them to be interactive. 
+Data populates displays and allows them to be interactive, while displays render visual elements on screen and define available interactivity. For example:
 
-They perform very different functions, but are both integral to the functioning of an app. 
+```javascript
+// data
+const data = {
+  buttonLabel: 'Add Todo',
+  buttonAction: () => data.todos.push({ id: 1, text: 'groceries' }),
+  todos: []
+};
 
-It is very beneficial to keep these parts as decoupled and separate from each other as possible (hence the rise of MV* frameworks).
+// display
+<button onclick={ data.buttonAction }>{ data.buttonLabel }</button>
+```
 
-They each perform important functions, but are otherwise distinct and different from each other. To maximize maintainability, it is recommended to keep them as separate as possible, with minimal leakage of logic between them (hence MV* patterns). 
+It is very beneficial for display to remain as decoupled and separate as possible from data (hence the rise of MV* frameworks). This allows for:
+
+* easier display modification and reuse
+* easier data modification and reuse
+* lower maximum complexity of code
+
+Which lead to some of the most important goals of code design:
+* fast iteration
+* easy maintainability
+
+The problem is, with inexperience, imperfect tools, time pressures, etc., it can be difficult to maintain the optimal division between concerns in all cases. Inevitably logic leaks from one domain to the other, lines get muddier, process repeats, and a refactor is needed.
+
+One technique 
 
 This article discusses using multiple, separate, independent repos to develop a single web app - the 3-repo approach.
 

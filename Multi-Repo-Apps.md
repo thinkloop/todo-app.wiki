@@ -1,4 +1,4 @@
-UI's can be seen as having two distinct parts: 
+UIs can be seen as having two distinct parts: 
 * **display:** components, html elements, layout, style, etc.
 * **data:** text, labels, event handlers, class names, properties
 
@@ -28,9 +28,9 @@ Which lead to the most important goals of code design:
 * fast iterability
 * easy maintainability
 
-The problem is it can be difficult to identify, and continually adhere to, the right division of responsibilities. Eventually logic leaks from one to the other, the lines muddy, the process repeats, and a refactor is needed. Oftentimes choices are subtle, and there are no imminent repercussions for making a mistake (aside from the gradual buildup of debilitating technical debt). I would argue that managing coupling is the single most difficult and important task of senior engineers and architects.
+The problem is it can be difficult to identify, and continually adhere to, the right division of responsibilities with the way we structure our apps. The current state-of-the-art is to have a monolithic project broken into folders that demarcate various concerns. This is just visual however, and the app still compiles and runs regardless of where code was located. There are no repercussions for mistakes (other than the gradual buildup of debilitating technical debt). Eventually logic leaks between concerns, the lines muddy further, the process repeats, and a refactor is required. I would argue that managing coupling is the single most difficult and important task of senior engineers and architects.
 
-What if the process surrounding decoupling was more deliberate, and involved, than simply choosing where to paste some code? What if the border between concerns was wide and glaring, clearly demarcating responsibilities? What if there was built-in architectural resiliency against coupling? 
+What if the process surrounding these decisions was more deliberate, and involved, than simply choosing where to paste some code? What if the border between concerns was wide and glaring, clearly demarcating responsibilities? What if there was built-in architectural resiliency against coupling? 
 
 Introducing multi repo apps.
 
@@ -57,7 +57,7 @@ This article discusses using multiple, separate, independent repos to develop a 
 
 ### View (React Components)
 
-React is a view framework. It helps build encapsulated composable ui components that render on screen. Like any view layer, it is very beneficial for it to be as decoupled as possible from other parts of the app. This helps keep iteration fast, easy and cheap:
+React is a view framework. It helps build encapsulated composable UI components that render on screen. Like any view layer, it is very beneficial for it to be as decoupled as possible from other parts of the app. This helps keep iteration fast, easy and cheap:
 
 - components can be built selfishly, without concern for external constraints
 - component interfaces can be minimal

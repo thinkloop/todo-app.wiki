@@ -34,8 +34,8 @@ What if the process surrounding such decisions was more deliberate, and involved
 
 Introducing multi repo uis.
 
-### Multi Repo Apps
-Multi repo apps are apps whose logical components are physically separated, stand-alone projects, with defined interfaces, housed in their own repositories. Code for display would live in a display project, with its own dependencies, requirements, style and versioning. Code for data handling would similarly be in its own dedicated repo with the same characteristics and benefits. Each would export a well-defined interface that could be imported by any project that wants to. Putting together an app becomes a process of integrating formal apis from various structured projects. A process of deliberately and singularly introducing coupling between independent flexible systems in a structurally isolated part of the app. 
+### Multi Repo UIs
+Multi repo uis are uis whose logical components are physically separated into stand-alone projects in their own repos, with well defined interfaces. Code for display would live in a display repo, with its own dependencies, requirements, style and versioning. Code for data handling would similarly live in a data repo, also with its own characteristics and style. Each would be completely unaware of the other, and each would export a structured interface that could be imported by any project that implemented them. Putting together an app becomes a process of integrating formal apis from various structured projects. Phrased differently, putting together an app becomes a process of deliberately and singularly coupling independent flexible systems in a structurally isolated part of the app. 
 
 
 ### 3-repo approach

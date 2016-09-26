@@ -37,13 +37,7 @@ Introducing **multi repo apps**.
 ### Multi Repo Apps
 Multi repo apps are apps whose logical components are physically separate, stand-alone mini-apps themselves - complete with their own repos. They export well-defined interfaces that other projects can import and implement. Putting together final apps becomes a process of integrating formal apis from various repos, rather than managing loosely scattered connections. The necessary evil of coupling is structurally isolated, into the thinnest possible layer, allowing disparate parts of an app to evolve independently of each other. 
 
-- clearly group related code and dependencies
-
-
-
-That is, to start a new, dedicated project in a separate repo, strictly for display and nothing else. This project would export a generalized top-level component that could then be imported and implemented by other projects. Looking at the display layer as a stand-alone app, with a physical barrier in the form of a repo, does wonders in clarifying and enforcing the divisions between concerns.
-
-Following the same logic, the data layer 
+### 3-repo approach
 
 
 This article discusses using multiple, separate, independent repos to develop a single web app - the 3-repo approach.

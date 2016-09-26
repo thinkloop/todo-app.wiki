@@ -28,9 +28,9 @@ Which lead to the most important goals of code design:
 * fast iterability
 * easy maintainability
 
-The problem is it can be difficult to identify, and continually adhere to, the right division of responsibilities, with the way we structure our apps. The current state-of-the-art is to have a monolithic project broken into folders that demarcate various concerns. This is just visual however, and the app still compiles and runs regardless of where code was located. There are no repercussions for mistakes (other than the gradual buildup of debilitating technical debt). Eventually logic leaks between concerns, the lines muddy further, the process repeats, and a refactor is required. I would argue that managing coupling is the single most difficult and important task of senior engineers and architects.
+The problem is it can be difficult to identify, and continually adhere to, the right division of responsibilities, with the way we structure our apps. The current state-of-the-art is to have a monolithic project broken into folders that demarcate the various concerns. This is just visual however, and the app still compiles and runs regardless of where code was located. There are no repercussions for making subtle coupling mistakes - other than the gradual buildup of debilitating technical debt. Inevitably logic leaks between concerns, the lines muddy further, the process repeats, and a refactor is required. I would argue that managing coupling is the single most difficult and important task of senior engineers and architects.
 
-What if the process surrounding these decisions was more deliberate, and involved, than simply choosing where to paste some code? What if the border between concerns was wide and glaring, clearly demarcating responsibilities? What if there was built-in architectural resiliency against coupling? 
+What if the process surrounding coupling decisions was more deliberate, and involved, than simply choosing where to paste some code? What if the border between concerns was wide and glaring, clearly demarcating responsibilities? What if there was built-in architectural resiliency against coupling? 
 
 Introducing multi repo apps.
 

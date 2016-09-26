@@ -18,8 +18,8 @@ const data = {
 
 It is very beneficial for displays and data to remain as decoupled and separate as possible. This allows for:
 
-* easier display modification and reuse
-* easier data modification and reuse
+* easier modification and reuse of display
+* easier modification and reuse of data
 * lower maximum complexity of code
 * separation of concerns
 * separation of skills

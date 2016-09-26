@@ -16,7 +16,7 @@ const data = {
 <button onclick={ data.buttonAction }>{ data.buttonLabel }</button>
 ```
 
-It is very beneficial for display and data to remain as decoupled and separate as possible (hence the rise of MV* frameworks). This allows for:
+It is very beneficial for displays and data to remain as decoupled and separate as possible (hence the rise of MV* frameworks). This allows for:
 
 * easier display modification and reuse
 * easier data modification and reuse

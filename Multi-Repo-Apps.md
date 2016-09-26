@@ -35,7 +35,7 @@ What if the process surrounding decoupling was more deliberate, and involved, th
 Introducing multi repo apps.
 
 ### Multi Repo Apps
-Multi repo apps are apps whose logical components are physically separate, stand-alone projects, complete with their own repositories. Each project exports a well-defined interface that other projects can import and implement. Putting together an app becomes a process of integrating formal apis from various projects, rather than managing loosely scattered connections. Coupling becomes structurally isolated from other parts of the app, keeping it thin, focused and minimal, while allowing other parts to evolve freely and independently from each other. 
+Multi repo apps are apps whose logical components are physically separated, stand-alone projects, with defined interfaces, housed in their own repositories. Code for display would live in a display project, with its own dependencies, requirements, style and versioning. Code for data handling would similarly be in its own dedicated repo with the same characteristics and benefits. Each would export a well-defined interface that could be imported by any project that wants to. Putting together an app becomes a process of integrating formal apis from various structured projects. A process of deliberately and singularly introducing coupling between independent flexible systems in a structurally isolated part of the app. 
 
 
 ### 3-repo approach

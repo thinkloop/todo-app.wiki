@@ -1,8 +1,8 @@
-UI's have two distinct parts: 
+UI's can be seen as having two distinct parts: 
 * **display**: components, html elements, layout, style, etc.
 * **data**: text, labels, event handlers, class names, properties
 
-Data populates displays and allows them to be interactive, while displays render visual elements on screen and define available interactivity. For example:
+Data populates displays and allows them to be interactive, while displays render visual elements on screen and define possible interactivity. For example:
 
 ```javascript
 // data
@@ -22,13 +22,16 @@ It is very beneficial for display to remain as decoupled and separate as possibl
 * easier data modification and reuse
 * lower maximum complexity of code
 
-Which lead to some of the most important goals of code design:
+Which lead to the most important goals in code design:
 * fast iteration
 * easy maintainability
 
-The problem is, with inexperience, imperfect tools, time pressures, etc., it can be difficult to maintain the optimal division between concerns in all cases. Inevitably logic leaks from one domain to the other, lines get muddier, process repeats, and a refactor is needed.
+The problem is with imperfect tools, time pressures, inexperience, etc., it can be difficult to identify and continually respect the optimal division between concerns. Inevitably logic leaks from one to the other, lines muddy, process repeats, and a refactor is required.
 
-One technique 
+A helpful technique to enforce the desired decoupling, is to completely, physically and architecturally separate the display from the data. That is, to start a new, dedicated project in a separate repo, strictly for the display and nothing else. This project would export a generalized top-level component that could then be imported and implemented by other projects. Looking at the display layer as a stand-alone app, with a physical barrier in the form of a repo, does wonders in clarifying and enforcing the divisions between concerns.
+
+Following the same logic, the data layer 
+
 
 This article discusses using multiple, separate, independent repos to develop a single web app - the 3-repo approach.
 

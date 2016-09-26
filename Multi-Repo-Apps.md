@@ -28,20 +28,20 @@ Which lead to the most important goals in code design:
 * fast iterability
 * easy maintainability
 
-The problem is it can be difficult to identify, and continually adhere to, the division of responsibilities. Eventually logic leaks from one to the other, the lines muddy, the process repeats, and a refactor is needed. Oftentimes choices are subtle, and there are no imminent repercussions for making a mistake - aside from the gradual buildup of debilitating technical debt. I would argue that decoupling is the single most difficult and important duty of senior engineers.
+The problem is it can be difficult to identify, and continually adhere to, the division of responsibilities. Eventually logic leaks from one to the other, the lines muddy, the process repeats, and a refactor is needed. Oftentimes choices are subtle, and there are no imminent repercussions for making a mistake - aside from the gradual buildup of debilitating technical debt. I would argue that maintaining decoupling is the single most difficult and important duty of senior engineers.
 
 What if the process surrounding decoupling was more deliberate, and involved, than simply choosing where to paste some code? What if the border between concerns was wide and glaring, clearly demarcating responsibilities? What if there was built-in architectural resiliency against coupling? 
 
 Introducing **multi repo apps**.
 
 ### Multi Repo Apps
-Multi repo apps are apps whose logical components are separate, stand-alone mini-apps themselves - complete with their own repos. 
+Multi repo apps are apps whose logical components are physically separate, stand-alone mini-apps themselves - complete with their own repos. They export well-defined interfaces that other projects can import and implement. Putting together final apps becomes a process of integrating formal apis from various repos, rather than managing loosely scattered connections. The necessary evil of coupling is structurally isolated, into the thinnest possible layer, allowing disparate parts of an app to evolve independently of each other. 
 
-Rather than having some random folder in your project for views, you would have a brand new project 
+- clearly group related code and dependencies
 
-Rather A simple and effective way to keep parts of an app separate, is to literally and physically separate them, in the form of independent projects complete with their own repos.
 
-helpful technique to enforce the desired decoupling, is to completely, physically and architecturally separate the display from the data. That is, to start a new, dedicated project in a separate repo, strictly for display and nothing else. This project would export a generalized top-level component that could then be imported and implemented by other projects. Looking at the display layer as a stand-alone app, with a physical barrier in the form of a repo, does wonders in clarifying and enforcing the divisions between concerns.
+
+That is, to start a new, dedicated project in a separate repo, strictly for display and nothing else. This project would export a generalized top-level component that could then be imported and implemented by other projects. Looking at the display layer as a stand-alone app, with a physical barrier in the form of a repo, does wonders in clarifying and enforcing the divisions between concerns.
 
 Following the same logic, the data layer 
 

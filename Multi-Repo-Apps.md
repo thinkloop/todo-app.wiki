@@ -1,6 +1,6 @@
 UI's can be seen as having two distinct parts: 
-* **display**: components, html elements, layout, style, etc.
-* **data**: text, labels, event handlers, class names, properties
+* **display:** components, html elements, layout, style, etc.
+* **data:** text, labels, event handlers, class names, properties
 
 Data populates displays and allows them to be interactive, while displays render visual elements on screen, and define the range of possible interactivity. An example of a data-driven button:
 
@@ -24,18 +24,19 @@ It is very beneficial for displays and data to remain as decoupled and separate 
 * separation of concerns
 * separation of skills
 
-Which lead to the most important goals in code design:
+Which lead to the most important goals of code design:
 * fast iterability
 * easy maintainability
 
-The problem is it can be difficult to identify, and continually adhere to, the division of responsibilities. Eventually logic leaks from one to the other, the lines muddy, the process repeats, and a refactor is needed. Oftentimes choices are subtle, and there are no imminent repercussions for making a mistake - aside from the gradual buildup of debilitating technical debt. I would argue that maintaining decoupling is the single most difficult and important duty of senior engineers.
+The problem is it can be difficult to identify, and continually adhere to, the right division of responsibilities. Eventually logic leaks from one to the other, the lines muddy, the process repeats, and a refactor is needed. Oftentimes choices are subtle, and there are no imminent repercussions for making a mistake (aside from the gradual buildup of debilitating technical debt). I would argue that managing coupling is the single most difficult and important task of senior engineers and architects.
 
 What if the process surrounding decoupling was more deliberate, and involved, than simply choosing where to paste some code? What if the border between concerns was wide and glaring, clearly demarcating responsibilities? What if there was built-in architectural resiliency against coupling? 
 
-Introducing **multi repo apps**.
+Introducing multi repo apps.
 
 ### Multi Repo Apps
-Multi repo apps are apps whose logical components are physically separate, stand-alone mini-apps themselves - complete with their own repos. Each mini-app exports a well-defined interface that other projects can import and implement. Putting together a final app becomes a process of integrating formal apis from various mini-apps, rather than managing loosely scattered connections. The necessary evil of coupling becomes structurally isolated, into the thinnest possible layer, allowing disparate parts of an app to evolve independently of each other. 
+Multi repo apps are apps whose logical components are physically separate, stand-alone projects, complete with their own repositories. Each project exports a well-defined interface that other projects can import and implement. Putting together an app becomes a process of integrating formal apis from various projects, rather than managing loosely scattered connections. Coupling becomes structurally isolated from other parts of the app, keeping it thin, focused and minimal, while allowing other parts to evolve freely and independently from each other. 
+
 
 ### 3-repo approach
 

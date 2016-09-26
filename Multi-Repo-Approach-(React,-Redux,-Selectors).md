@@ -30,13 +30,16 @@ Which lead to the most important goals of code design:
 
 The problem is, it can be difficult to identify, and continually adhere to, the right division of responsibilities with the way we structure our apps. The current state-of-the-art is to have a monolithic ui project broken into folders that demarcate various concerns (i.e. actions, components, etc.). The right code should go in the right folders, but if it doesn't, the app still runs and there are few immediate repercussions (other than the gradual buildup of debilitating technical debt). Eventually logic leaks between concerns, the lines further muddy, the cycle accelerates, and a refactor is required. I would argue that managing coupling is the single most difficult and important responsibility of senior engineers and architects.
 
-What if the process surrounding coupling was more deliberate, and involved, than simply choosing where to paste some code? What if the border between concerns was wide and glaring, clearly demarcating responsibilities? What if there was built-in architectural resiliency against coupling? 
+What if the process surrounding coupling was more deliberate, and involved, than simply choosing where to paste code? What if the border between concerns was wide and glaring, clearly demarcating responsibilities? What if there was built-in architectural resiliency against coupling? 
 
 ### Multi Repo Approach
-Multi repo uis are ui projects whose various logical components are physically separated into complete, runnable, stand-alone projects. They each live in their own repos, and export generalized structured interfaces that can be consumed by any app. They are materially and architecturally decoupled from each other, and can be iterated and versioned independently, have differing dependencies, and be worked on by different teams. The process of putting together a final app, becomes a process of integrating well-defined apis from various projects. Phrased differently: it becomes a process of deliberately and judiciously introducing coupling to a specific isolated part of an app. 
+Multi repo uis are ui projects whose various logical components are physically separated into complete, runnable, stand-alone projects. They each live in their own repos, and export generalized structured interfaces that can be consumed by any app. They are materially and architecturally decoupled from each other, and can be iterated and versioned independently, have differing dependencies, and be worked on by different teams. The process of putting together a final app, becomes a process of integrating well-defined apis from various projects. It becomes a process of deliberately and judiciously introducing coupling to specific isolated parts of an app.
 
+### 3-Repo UIs (React, Redux, Selectors)
+I build my UIs using 3 separate repos:
+* **View:** 
 
-### 3-repo approach
+### Components, State, Selectors
 
 
 This article discusses using multiple, separate, independent repos to develop a single web app - the 3-repo approach.

@@ -2,7 +2,7 @@ UI's can be seen as having two distinct parts:
 * **display**: components, html elements, layout, style, etc.
 * **data**: text, labels, event handlers, class names, properties
 
-Data populates displays and allows them to be interactive, while displays render visual elements on screen and define the range of possible interactivity. For example, a data-driven button:
+Data populates displays and allows them to be interactive, while displays render visual elements on screen and define the range of possible interactivity. An example of a data-driven button:
 
 ```javascript
 // data

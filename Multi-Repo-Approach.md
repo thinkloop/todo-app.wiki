@@ -33,7 +33,7 @@ The problem is, it can be difficult to identify, and continually adhere to, the 
 What if the process surrounding coupling was more deliberate, and involved, than simply choosing where to paste some code? What if the border between concerns was wide and glaring, clearly demarcating responsibilities? What if there was built-in architectural resiliency against coupling? 
 
 ### Multi Repo Approach
-Multi repo uis are ui projects whose various logical components are physically separated into complete, runnable, stand-alone projects. They each live in their own repos, and export generalized structured interfaces that can be consumed by any app. They are materially and architecturally decoupled, and can be iterated and versioned independently of each other, have different dependencies, and be worked on by different teams. The process of putting together a final app, becomes a process of integrating well-defined apis from various projects. Phrased differently, it is the process of deliberately and judiciously introducing coupling to a specific isolated part of an app. 
+Multi repo uis are ui projects whose various logical components are physically separated into complete, runnable, stand-alone projects. They each live in their own repos, and export generalized structured interfaces that can be consumed by any app. They are materially and architecturally decoupled from each other, and can be iterated and versioned independently, have differing dependencies, and be worked on by different teams. The process of putting together a final app, becomes a process of integrating well-defined apis from various projects. Phrased differently: a process of deliberately and judiciously introducing coupling to a specific isolated part of an app. 
 
 
 ### 3-repo approach

@@ -28,11 +28,11 @@ Which lead to the most important goals in code design:
 * fast iterability
 * easy maintainability
 
-The problem is it can be difficult to identify and respect the dividing line between the parts. Eventually logic leaks from one to the other, the lines muddy further, the process repeats, then a refactor is required. 
+The problem is it can be difficult to identify and respect the dividing line between concerns. Eventually logic leaks from one to the other, the lines muddy, the process repeats, and a refactor is needed. 
 
-A big reason for that is it is hard to notice it happening. Often "decoupling" comes down to choosing which file some logic should go into. It would function in any file, but for it to be "decoupled" it has to be in the "right" file. Oftentimes the choice is subtle, and there are no imminent repercussions for making a mistake, just the gradual build-up of technical debt. 
+A big reason for that is it is hard to notice mistakes happening. Often "decoupling" comes down to choosing which file some logic should go into. It would function in any file, but for it to be "decoupled" it has to be in the "right" file. Oftentimes the choice is subtle, and there are no imminent repercussions for making a mistake, just the gradual buildup of technical debt. 
 
-What if the process of deciding where code should go, was more deliberate and involved than simply choosing where to paste some lines? What if the border between concerns was wide and clear demarcating responsibilities? What if the code had architectural resiliency to coupling built-in?
+What if the process surrounding decoupling was more deliberate, and involved, than simply choosing where to paste some code? What if the border was wider and clearer, precisely demarcating responsibilities? What if code had built-in architectural resiliency against coupling? What if decoupling was just easier? This would greatly debilitate one of the formidable enemies of code.
 
 A helpful technique to enforce the desired decoupling, is to completely, physically and architecturally separate the display from the data. That is, to start a new, dedicated project in a separate repo, strictly for the display and nothing else. This project would export a generalized top-level component that could then be imported and implemented by other projects. Looking at the display layer as a stand-alone app, with a physical barrier in the form of a repo, does wonders in clarifying and enforcing the divisions between concerns.
 

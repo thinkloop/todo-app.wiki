@@ -40,11 +40,11 @@ What if the process surrounding decoupling was more deliberate, and involved, th
 ### Multi Repo Approach
 Multi repo projects are projects whose various logical components are physically separated into their own complete, runnable, stand-alone projects in their own repos. They each export generalized structured interfaces that can be implemented by other projects. They are materially separate, as well as architecturally separate and work-flow separate. They have no knowledge of each other, and can be iterated and versioned independently, have differing dependencies, and be worked on by different teams. The process of putting together a final app, becomes a process of integrating defined apis - a process of deliberately and judiciously introducing coupling at specific and isolated parts of an app.
 
-### Let's see some code!
-
 
 ### 3-Repo UIs (React, Redux, Selectors)
-I build my uis using a multi-repo approach, specifically 3-repos: one for views, one for state (data), and one for integration (the final app). 
+I am a ui specialist and the rest of this article will focus on strategies, motivations, tips and tricks on how to build a javascript ui using a multi repo approach.
+
+build my uis using a multi-repo approach, specifically 3-repos: one for views, one for state (data), and one for integration (the final app). 
 
 
 

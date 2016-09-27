@@ -33,16 +33,18 @@ Which lead to the most important goals of code design:
 * easy maintainability
 
 ### Coupling is the Devil
-The problem is, sometimes it can be difficult to identify, and consistently adhere to, the right division of responsibilities - especially given the way we structure our apps. The current state-of-the-art is to have a monolithic ui project broken into folders that demarcate concerns (i.e. actions, components, etc.). The right code should go in the right folders, but there is no enforcement, and the app still runs with few repercussions (other than the gradual buildup of debilitating technical debt). Deciding on abstractions becomes a delicate skill-driven task of subtleties with little support. Eventually logic leaks between concerns, the lines muddy, the cycle accelerates, and a refactor is required. I would argue that managing coupling is the single most difficult and important responsibility of a lead engineer or architect.
+The problem is, sometimes it can be difficult to identify, and consistently adhere to, the right division of responsibilities - especially given the way we structure our apps. The current state-of-the-art is to have a monolithic ui project broken into folders that demarcate concerns (i.e. actions, components, etc.). The right code should go in the right folders, but there is no enforcement, and the app still runs with few repercussions either way (other than the gradual buildup of debilitating technical debt). Deciding on abstractions becomes a delicate skill-driven task of subtleties with little support or guidance. Eventually logic leaks between concerns, the lines muddy, the cycle accelerates, and a refactor is required. I would argue that managing coupling is the single most difficult and important responsibility of a lead engineer or architect.
 
 What if the process surrounding decoupling was more deliberate, and involved, than simply choosing where to paste code? What if the border between concerns was wide and glaring, clearly demarcating responsibilities? What if there was built-in architectural resiliency against coupling? 
 
 ### Multi Repo Approach
-Multi repo projects are projects whose various logical components are physically separated into their own complete, runnable, stand-alone projects in their own repos. They each export generalized structured interfaces that can be implemented by other projects. They are materially separate, as well as architecturally separate and work-flow separate. They have no knowledge of each other, and can be iterated and versioned independently, have differing dependencies, and be worked on by different teams. The process of putting together a final app, becomes a process of integrating defined apis - a process of deliberately and judiciously introducing coupling at specific and isolated parts of an app.
+Multi repo projects are projects whose various logical components are physically separated into their own complete, runnable, stand-alone projects in their own repos. Each project exports a structured interface that can be imported and implemented by any other project. They are materially separate, as well as architecturally separate and work-flow separate. They have no knowledge of each other, and can be iterated and versioned independently of each other, by different teams, with differing skill-sets. The process of putting together a final app, becomes a process of integrating defined apis; a process of deliberately and judiciously introducing coupling to specific and isolated parts of an app.
 
 
 ### 3-Repo UIs (React, Redux, Selectors)
-I am a ui specialist and the rest of this article will focus on strategies, motivations, tips and tricks on how to build a javascript ui using a multi repo approach.
+I specialize in ui, and my tools of choice are react and redux. 
+
+am a ui specialist and the rest of this article will focus on strategies, motivations, tips and tricks on how to build a javascript ui using a multi repo approach.
 
 build my uis using a multi-repo approach, specifically 3-repos: one for views, one for state (data), and one for integration (the final app). 
 

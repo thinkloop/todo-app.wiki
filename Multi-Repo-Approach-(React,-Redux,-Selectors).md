@@ -41,13 +41,17 @@ What if the process surrounding decoupling was more deliberate, and involved, th
 Multi repo projects are projects whose various logical components are physically separated into their own complete, runnable, stand-alone projects in their own repos. Each project exports a structured interface that can be imported and implemented by any other project. They are materially separate, as well as architecturally separate and work-flow separate. They have no knowledge of each other, and can be iterated and versioned independently of each other, by different teams, with differing skill-sets. The process of putting together a final app, becomes a process of integrating defined apis; a process of deliberately and judiciously introducing coupling to specific and isolated parts of an app.
 
 ### 3-Repo UIs (React, Redux, Selectors)
-I specialize in the ui. The rest of this article will discuss how to build a 3-repo app using my favorite stack: react/redux/selectors. See the code on github:
+I specialize in the ui. The rest of this article will discuss how to build an using a 3-repo app approach and my favorite stack react/redux/selectors. 
+
+See a full implementation on github: 
 
 * [Todo App](https://github.com/thinkloop/todo-app) (integration selectors)
   * [View](https://github.com/thinkloop/todo-react-components) (react components)
   * [State](https://github.com/thinkloop/todo-redux-state) (redux state)
 
-#### View (React Components)
+#### View Repo (React Components)
+> *see the working example: [todo-react-components](https://github.com/thinkloop/todo-react-components)*
+
 React, and other component-based view frameworks, are especially well suited for a system of extreme decoupling. They allow for the development of encapsulated data-driven ui components that can be composed into a single top-level component. 
 
 nested that render on screen. Like any view layer, it is very beneficial for it to be as decoupled as possible from other parts of the app. This helps keep iteration fast, easy and cheap:

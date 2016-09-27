@@ -8,8 +8,7 @@ State populates views and allows them to be interactive, while views render visu
 // state
 const state = {
   buttonLabel: 'Add Todo',
-  buttonAction: () => state.todos.push({ id: 1, text: 'groceries' }),
-  todos: []
+  buttonAction: () => console.log('clicked button action')
 };
 
 // view

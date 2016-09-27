@@ -47,9 +47,10 @@ I specialize in the ui. The rest of this article will discuss how to build a 3-r
   * [View](https://github.com/thinkloop/todo-react-components) (react components)
   * [State](https://github.com/thinkloop/todo-redux-state) (redux state)
 
-### View (React Components)
+#### View (React Components)
+React, and other component-based view frameworks, are especially well suited for a system of extreme decoupling. They allow for the development of encapsulated data-driven ui components that can be composed into a single top-level component. 
 
-React is a view framework. It helps build encapsulated composable UI components that render on screen. Like any view layer, it is very beneficial for it to be as decoupled as possible from other parts of the app. This helps keep iteration fast, easy and cheap:
+nested that render on screen. Like any view layer, it is very beneficial for it to be as decoupled as possible from other parts of the app. This helps keep iteration fast, easy and cheap:
 
 - components can be built selfishly, without concern for external constraints
 - component interfaces can be minimal
@@ -57,12 +58,13 @@ React is a view framework. It helps build encapsulated composable UI components 
 - component logic is limited strictly to display concerns
 - components are generalized and reusable for multiple purposes
 - components can be developed with a smaller skill set that is display-specific
-The more decoupled it is, the more pronounced each benefit becomes. So why not go extreme? Decouple the view so much, that it becomes a completely separate projectOne technique to maximize decoupling, is to separate the entire view-layer into its own independent project, with its own repo, and stand-alone demo app that showcases it. This would further increase decoupling by allowing:
+
 
 - components to be iterated independently of other parts of the app
 - components to be versioned independently of other parts of the app
 - project dependencies to be minimized to only those required for display
 - easier reuse for multiple apps
+
 The project would export a top-level view component, that would be imported by a 3rd party implementer: 
 
 ```javascript

@@ -1,11 +1,8 @@
-*A working implementation of all the concepts in this article can be found on github:*
+*A full implementation of all the concepts in this article can be found on github: [todo-app](https://github.com/thinkloop/todo-app), [todo-redux-state](https://github.com/thinkloop/todo-redux-state), [todo-react-components](https://github.com/thinkloop/todo-react-components)*
 
-*- Selectors: [todo-app](https://github.com/thinkloop/todo-app) (integration)*
+***
 
-*- State: [todo-redux-state](https://github.com/thinkloop/todo-redux-state) (redux container)*
-
-*- View: [todo-react-components](https://github.com/thinkloop/todo-react-components) (react components)*
-
+### Views vs. Data
 UIs can be seen as having two distinct parts: 
 * **views:** components, html elements, layout, style, etc.
 * **data:** text, labels, event handlers, class names, properties

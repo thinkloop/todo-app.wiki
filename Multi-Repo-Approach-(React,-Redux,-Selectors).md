@@ -1,24 +1,24 @@
 UIs can be seen as having two distinct parts: 
 * **views:** components, html elements, layout, style, etc.
-* **state:** text, labels, event handlers, class names, properties
+* **data:** text, labels, event handlers, class names, properties
 
-State populates views and allows them to be interactive, while views render visual elements on screen, and define the range of possible interactivity. An example of a state-driven button:
+Data populates views and allows them to be interactive, while views render visual elements on screen, and define the range of possible interactivity. Example of data and view:
 
 ```javascript
-// state
-const state = {
+// data
+const data = {
   buttonLabel: 'Add Todo',
   buttonAction: () => console.log('clicked button action')
 };
 
 // view
-<button onclick={ state.buttonAction }>{ state.buttonLabel }</button>
+<button onclick={ data.buttonAction }>{ data.buttonLabel }</button>
 ```
 
-It is very beneficial for views and state to remain as decoupled and separate as possible. This allows for:
+It is very beneficial for views and data to remain as decoupled and separate as possible. This allows for:
 
 * easier modification and reuse of views
-* easier modification and reuse of state
+* easier modification and reuse of data
 * lower maximum complexity of code
 * separation of concerns
 * separation of skills

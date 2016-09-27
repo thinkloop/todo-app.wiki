@@ -1,3 +1,11 @@
+*A working implementation of all the concepts in this article can be found on github:*
+
+*- Selectors: [todo-app](https://github.com/thinkloop/todo-app) (integration)*
+
+*- State: [todo-redux-state](https://github.com/thinkloop/todo-redux-state) (redux container)*
+
+*- View: [todo-react-components](https://github.com/thinkloop/todo-react-components) (react components)*
+
 UIs can be seen as having two distinct parts: 
 * **views:** components, html elements, layout, style, etc.
 * **data:** text, labels, event handlers, class names, properties
@@ -46,13 +54,7 @@ This article discusses using multiple, separate, independent repos to develop a 
 
 
 
-*A working implementation of all the concepts in this article can be found on github:*
 
-*- Selectors: [todo-app](https://github.com/thinkloop/todo-app) (integration)*
-
-*- State: [todo-redux-state](https://github.com/thinkloop/todo-redux-state) (redux container)*
-
-*- View: [todo-react-components](https://github.com/thinkloop/todo-react-components) (react components)*
 
 
 

@@ -40,26 +40,12 @@ What if the process surrounding decoupling was more deliberate, and involved, th
 ### Multi Repo Approach
 Multi repo projects are projects whose various logical components are physically separated into their own complete, runnable, stand-alone projects in their own repos. Each project exports a structured interface that can be imported and implemented by any other project. They are materially separate, as well as architecturally separate and work-flow separate. They have no knowledge of each other, and can be iterated and versioned independently of each other, by different teams, with differing skill-sets. The process of putting together a final app, becomes a process of integrating defined apis; a process of deliberately and judiciously introducing coupling to specific and isolated parts of an app.
 
-
 ### 3-Repo UIs (React, Redux, Selectors)
-I specialize in ui, and my tools of choice are react and redux. 
+I specialize in the ui. The rest of this article will discuss how to build a 3-repo app using my favorite stack: react/redux/selectors. See the code on github:
 
-am a ui specialist and the rest of this article will focus on strategies, motivations, tips and tricks on how to build a javascript ui using a multi repo approach.
-
-build my uis using a multi-repo approach, specifically 3-repos: one for views, one for state (data), and one for integration (the final app). 
-
-
-
-### Components, State, Selectors
-
-
-This article discusses using multiple, separate, independent repos to develop a single web app - the 3-repo approach.
-
-
-
-
-
-
+* [Todo App](https://github.com/thinkloop/todo-app) (integration selectors)
+  * [View](https://github.com/thinkloop/todo-react-components) (react components)
+  * [State](https://github.com/thinkloop/todo-redux-state) (redux state)
 
 ### View (React Components)
 

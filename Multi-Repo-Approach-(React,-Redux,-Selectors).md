@@ -45,9 +45,9 @@ I specialize in the ui. The rest of this article will discuss how to build a ui 
 
 See a full implementation on github: 
 
-* [Todo App](https://github.com/thinkloop/todo-app) (integration selectors)
-  * [View](https://github.com/thinkloop/todo-react-components) (react components)
-  * [State](https://github.com/thinkloop/todo-redux-state) (redux state)
+* [Todo App Repo](https://github.com/thinkloop/todo-app) (integration selectors)
+  * [View Repo](https://github.com/thinkloop/todo-react-components) (react components)
+  * [State Repo](https://github.com/thinkloop/todo-redux-state) (redux state)
 
 #### View Repo (React Components)
 React, and other component-based view frameworks, are especially well suited for a system of extreme decoupling. They allow for the development of encapsulated data-driven ui components that can be composed into a single, exportable top-level component. This makes it easy to build dedicated repos for view components that expose a clean interface. Here is how the todo view [exports its interface](https://github.com/thinkloop/todo-react-components/blob/master/src/todo-react-components.js):
@@ -100,8 +100,45 @@ export default function (appElement, data) {
 
 The `data` object is a single generic object that holds the entire state of the ui. In the case of the todo view, a full snapshot of state might look like this:
 
-```
-
+```json
+{  
+  "selectedPage":"HOME",
+  "url":"/",
+  "siteHeader":{  
+    "labelHome":"Todo App",
+    "labelAbout":"About",
+    "hrefHome":"/",
+    "hrefAbout":"/about",
+    "selectedPage":"HOME"
+  },
+  "todos":{  
+    "newForm":{  
+      "placeholder":"What do you need to do?"
+    },
+    "list":[  
+      {  
+        "description":"Buy tomatoes from grocery store",
+        "dateCreated":"2016-09-19T18:44:15.635",
+        "isComplete":false,
+        "id":"10",
+        "buttonLabel":"delete"
+      },
+      {  
+        "description":"Finish writing blog post",
+        "dateCreated":"2016-09-20T18:44:18.635",
+        "isComplete":false,
+        "id":"3",
+        "buttonLabel":"delete"
+      }
+    ],
+    "summary":{  
+      "countIncomplete":"2 pending",
+      "countComplete":"0 complete",
+      "countTotal":"2 total",
+      "selectedSummaryStatus":"TOTAL"
+    }
+  }
+}
 ```
 
 There are no backend services, or state containers or ajax requests or business logic in the view repo, just react components. Adding a feature is strictly 

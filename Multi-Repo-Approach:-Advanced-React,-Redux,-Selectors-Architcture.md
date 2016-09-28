@@ -207,18 +207,5 @@ The state container has no views or ui whatsoever. It must be developed programm
 
 ### Repo 3 of 3: Integration (Selectors)
 
-Now that the pillars of an app have been developed, both completely decoupled, clean, minimal, maintainable, independent sub-systems, how can we combine them into an actual functioning app? How do we take flat, denormalized, flexible data structures coming from state, and turn them into nested, hierarchical, normalized structures that the view demands? Enter *selectors*. 
+Now that we have the pillars of an app in the form of an independent view and independent state, how do we combine them into an actual functioning app? More specifically, how do we populate a view that requires rich, hierarchical, nested data, when all we have is a state container that provides simple, flat, shallow data? 
 
-Selectors are the unsung hero of app development. They are the glue the binds, the plumbers that deal with all the dirty work that brings everything to life. Coupling is the devil, but necessary to create anything of value - selectors contain and isolate this evil into a dedicated, focused, easy-to-reason-about layer of the app.
-
-So what are selectors exactly?
-
-
-
-
-
-A comprehensive test suite that programmatically defined the range of acceptable shapes for `data`. With these tools and structure, 
-
-view can programatically drive backend requirements
-
-The unsung hero of react-redux apps: SELECTORS

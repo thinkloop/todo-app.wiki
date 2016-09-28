@@ -41,7 +41,7 @@ What if the process surrounding decoupling was more deliberate, and involved, th
 Multi repo projects are projects whose various logical components are physically separated into their own complete, runnable, stand-alone projects in their own repos. Each project exports a structured interface that can be imported and implemented by any other project. They are materially separate, as well as architecturally separate and work-flow separate. They have no knowledge of each other, and can be iterated and versioned independently of each other, by different teams, with differing skill-sets. The process of putting together a final app, becomes a process of integrating defined apis; a process of deliberately and judiciously introducing coupling to specific and isolated parts of an app.
 
 ### 3-Repo UIs (React, Redux, Selectors)
-I specialize in the ui. The rest of this article will discuss how to build an app using a 3-repo approach, and my favorite stack [react](https://facebook.github.io/react/), [redux](https://github.com/reactjs/redux) and selectors. 
+I specialize in the ui. The rest of this article will discuss how to build a ui using a 3-repo approach, and my favorite stack [react](https://facebook.github.io/react/), [redux](https://github.com/reactjs/redux) and selectors. 
 
 See a full implementation on github: 
 
@@ -50,13 +50,10 @@ See a full implementation on github:
   * [State](https://github.com/thinkloop/todo-redux-state) (redux state)
 
 #### View Repo (React Components)
-React, and other component-based view frameworks, are especially well suited for a system of extreme decoupling. They allow for the development of encapsulated data-driven ui components that can be composed into a single, exportable top-level component. Here is how the [todo app view](https://github.com/thinkloop/todo-react-components) example [exports its interface](https://github.com/thinkloop/todo-react-components/blob/master/src/todo-react-components.js):
+React, and other component-based view frameworks, are especially well suited for a system of extreme decoupling. They allow for the development of encapsulated data-driven ui components that can be composed into a single, exportable top-level component. This makes it easy to build a repo strictly dedicated to view components and rendering the view. Here is how the todo view repo [exports its interface](https://github.com/thinkloop/todo-react-components/blob/master/src/todo-react-components.js):
 
 ```
-// import top-level component that renders the app
 import component from './component';
-
-// import view-specific constants
 import * as TODO_STATUSES from './todos/constants/statuses';
 
 // export api for other apps to use
@@ -68,7 +65,7 @@ export default {
 };
 ```
 
-Here is how the [final todo app](https://github.com/thinkloop/todo-app) imports and implements the exported view:
+Here is how the [final todo app](https://github.com/thinkloop/todo-app) imports and implements this exported view:
 
 ```
 // import view
@@ -81,7 +78,7 @@ component(htmlElement, {});
 console.log(constants);
 ```
 
-`component` is the top-level component that uses react to render display to the screen:
+The `component` object is a top-level component that uses react to render the entire display on screen. A simplified version of the code looks like this:
 
 ```
 import React from 'react';
@@ -96,6 +93,7 @@ export default function (appElement, data) {
 			siteHeader={ data.siteHeader }
 		/>;
 
+	// render to dom
 	render(page, appElement);
 }
 ```

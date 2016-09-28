@@ -63,7 +63,7 @@ export default {
 };
 ```
 
-And here is how the [todo app](https://github.com/thinkloop/todo-app) imports the exported view:
+And here is how the [todo app](https://github.com/thinkloop/todo-app) imports it:
 
 ```javascript
 // import view
@@ -76,7 +76,7 @@ component(htmlElement, {});
 console.log(constants);
 ```
 
-The `component` object that renders the ui is a top-level component that uses react to render to the dom. A simplified version of it looks like this:
+The main `component` object is the final top-level component that uses react to render to the dom. A simplified version of it could look like this:
 
 ```javascript
 import React from 'react';
@@ -96,7 +96,7 @@ export default function (appElement, data) {
 }
 ```
 
-It accepts as input an html element, and a `data` object that is a generic object containing all the data the view demands. Here is an example of the `data` for the todo app:
+It accepts an html element, and a generic `data` object as input. The `data` object contains any and all data the view might need. Here is an example of `data` for the todo app:
 
 ```json
 {  
@@ -139,10 +139,9 @@ It accepts as input an html element, and a `data` object that is a generic objec
 }
 ```
 
-By updating `data` and re-rendering, the view should be able to display every possible state and action of the app.
+Updating `data` and re-rendering will update the view. Any possible state the view is capable of should be renderable given the right `data`.
 
-
-There are no backend services, or state containers or ajax requests or business logic in the view repo, just react components. Adding a feature is strictly 
+There are no backend services, or state containers or ajax requests or business logic in the view repo - only a hierarchy of react components. Adding a feature is strictly a task of enhancing generalized components. The view should have zero knowledge of any other projects that might implement it.
 
 
 - components can be built selfishly, without concern for external constraints

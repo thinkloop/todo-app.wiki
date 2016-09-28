@@ -96,7 +96,7 @@ export default function (appElement, data) {
 }
 ```
 
-It accepts an html element, and a generic `data` object as input. The `data` object contains all data the view might need to render itself. Here is an example of `data` for the todo app:
+Notice that it accepts an html element, and a `data` object as input. The `data` object is a generic object that contains all data the view needs. Here is an example of `data` for the todo app:
 
 ```json
 {  

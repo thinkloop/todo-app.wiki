@@ -41,14 +41,14 @@ What if the process surrounding decoupling was more deliberate, and involved, th
 Multi repo projects are projects whose various logical components are physically separated into their own complete, runnable, stand-alone projects in their own repos. Each project exports a structured interface that can be imported and implemented by any other project. They are materially separate, as well as architecturally separate and work-flow separate. They have no knowledge of each other, and can be iterated and versioned independently of each other, by different teams, with differing skill-sets. The process of putting together a final app, becomes a process of integrating defined apis; a process of deliberately and judiciously introducing coupling to specific and isolated parts of an app.
 
 ### 3-Repo UIs (React, Redux, Selectors)
-With the rise of structured frameworks like [react](https://facebook.github.io/react/) and [redux](https://github.com/reactjs/redux), the ui is especially well suited for a multi-repo approach. The rest of this article discusses tips and strategies for building 3-repo uis. See a full todo app example on github: 
+With the rise of structured micro-frameworks like [react](https://facebook.github.io/react/) and [redux](https://github.com/reactjs/redux), the ui has become especially well suited for a multi-repo approach. The rest of this article discusses tips and strategies for building a ui using a 3-repo approach. Also see a full todo app example on github: 
 
 * [Todo App Repo](https://github.com/thinkloop/todo-app) (integration selectors)
   * [View Repo](https://github.com/thinkloop/todo-react-components) (react components)
   * [State Repo](https://github.com/thinkloop/todo-redux-state) (redux state)
 
 #### Repo 1 of 3: View (React Components)
-React, and other component-based view frameworks, are especially well suited for a system of extreme decoupling. They allow for the development of encapsulated data-driven ui elements that can be composed into a single, exportable top-level component. This makes it easy to build dedicated repos for view components that expose a clean interface. Here is how the todo view [exports its interface](https://github.com/thinkloop/todo-react-components/blob/master/src/todo-react-components.js):
+React, and other component-based view frameworks, are especially well suited for a system of extreme decoupling. They allow for the development of encapsulated data-driven ui elements that can be composed into a single, exportable top-level component. This makes it easy to isolate the view into a dedicated repo that can be imported by other projects. Here is how the todo app view [exports its interface](https://github.com/thinkloop/todo-react-components/blob/master/src/todo-react-components.js):
 
 ```javascript
 import component from './component';
@@ -63,7 +63,7 @@ export default {
 };
 ```
 
-And here is how the [todo app](https://github.com/thinkloop/todo-app) implements the exported view:
+And here is how the [todo app](https://github.com/thinkloop/todo-app) imports the exported view:
 
 ```javascript
 // import view
@@ -76,7 +76,7 @@ component(htmlElement, {});
 console.log(constants);
 ```
 
-The `component` object is a top-level component that renders the entire ui to the dom using react. It accepts an html element and data object as input. A simplified version looks like this:
+The `component` object that renders the ui is a top-level component that uses react to render to the dom. A simplified version of it looks like this:
 
 ```javascript
 import React from 'react';
@@ -96,7 +96,7 @@ export default function (appElement, data) {
 }
 ```
 
-The `data` object is a single generic object that holds the entire state of the ui. In the case of the todo view, a full snapshot of state might look like this:
+It accepts as input an html element, and a `data` object that is a generic object containing all the data the view demands. Here is an example of the `data` for the todo app:
 
 ```json
 {  
@@ -138,6 +138,9 @@ The `data` object is a single generic object that holds the entire state of the 
   }
 }
 ```
+
+By updating `data` and re-rendering, the view should be able to display every possible state and action of the app.
+
 
 There are no backend services, or state containers or ajax requests or business logic in the view repo, just react components. Adding a feature is strictly 
 

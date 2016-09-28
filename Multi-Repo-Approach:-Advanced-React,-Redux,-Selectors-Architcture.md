@@ -161,13 +161,37 @@ Since views only answers to themselves, they are free to model their data in the
 - only use local state for: forms, performance, temporary data, or special circumstances
 
 ### Repo 2 of 3: State (Redux State Container)
-Redux is a state container. It is unrelated to views, or react, and can be used for many purposes. It manages the transformation of data based on defined actions. The key insight of redux is that it groups all changes of a particularly part of state in the same place, regardless of what originating actions triggered them. This makes it easier to reason about changes in state over time. Like views, state does well being decoupled from any other parts of the app. This helps ensure that:
+Redux is a state container. It is unrelated to views, or react, and can be used for many purposes. It manages the transformation of data based on defined actions. The key insight of redux is that it groups all changes of a particular part of state in the same place, regardless of what originating actions triggered them. This makes it easier to reason about changes in state over time. Like views, state does well being decoupled from any other parts of the app. This helps ensure that:
 
 - state can remain minimal
 - state can remain flat, flexible and easily transformable into varying shapes for different uses
 - actions and transformations need only be concerned with their own needs
 - state can be developed with a smaller skill set, independent of display
 
+The state repo exports a simple interface that includes:
+
+- `state`: a snapshot of current state
+- `actions`: a list of all runnable actions that can transform state
+- `subscribe`: a function to listen to changes in state
+
+An application can import and implement the state repo like this:
+
+```
+//import the state project
+import { state, actions, subscribe } from 'todo-redux-state';
+
+// listen to state changes and log them to console
+subscribe(() => console.log(state));
+
+// load todos action
+actions.todos.loadTodos();
+
+// add todo action
+actions.todos.addTodo('demo test 1');
+
+// remove todo action
+actions.todos.removeTodo('3');
+```
 
 
 ### Selectors (Integration)

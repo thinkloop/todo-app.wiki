@@ -139,7 +139,7 @@ Notice that it accepts an html element, and a `data` object as input. The `data`
 }
 ```
 
-Updating `data` and re-rendering will update the view accordingly. Any possible state the view is capable of rendering is available by passing in the right `data`.
+Changing `data` and re-rendering will update the view accordingly. Any possible state the view is capable of rendering is available by passing in the right `data`.
 
 There are no backend services, or state containers or ajax requests or business logic in the view repo - only a hierarchy of react components responding to passed in data. The view is not even aware of other projects. It is built selfishly in isolation with the sole goal of modeling itself in the simplest way possible. This helps ensure that:
 
@@ -149,8 +149,17 @@ There are no backend services, or state containers or ajax requests or business 
 - components are generalized and reusable for multiple purposes
 - components can be developed with a smaller display-specific skill set
 
+Since views only answers to themselves, they are free to model their data in the most convenient ways possible. Some tips to maintain a clean interface:
 
-Since the view only answers to itself, it is free to structure its interface in the most convenient way possible. 
+* de-structure objects into individual props as you descend down the hierarchy tree
+* group inner component interfaces into higher-level objects as you climb up the hierarchy tree
+* child components should have no consideration for parent components
+* pass in any/all strings, labels, and text for more flexible component re-use
+* name things with as little specificity as possible
+* name things relative to ui elements not domain knowledge: onClickButton instead of onClickAddTodo
+* prefer props over state
+* only use local state for: forms, performance, temporary data, or special circumstances
+
 ### Repo 2 of 3: State (Redux State Container)
 Redux is a state container. It is unrelated to views, or react, and can be used for many purposes. It manages the transformation of data based on defined actions. The key insight of redux is that it groups all changes of a particularly part of state in the same place, regardless of what originating actions triggered them. This makes it easier to reason about changes in state over time. Like views, the state container does well being decoupled from any other parts of the app: 
 

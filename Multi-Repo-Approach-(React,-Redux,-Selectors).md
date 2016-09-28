@@ -96,7 +96,7 @@ export default function (appElement, data) {
 }
 ```
 
-It accepts an html element, and a generic `data` object as input. The `data` object contains any and all data the view might need. Here is an example of `data` for the todo app:
+It accepts an html element, and a generic `data` object as input. The `data` object contains all data the view might need to render itself. Here is an example of `data` for the todo app:
 
 ```json
 {  
@@ -139,31 +139,18 @@ It accepts an html element, and a generic `data` object as input. The `data` obj
 }
 ```
 
-Updating `data` and re-rendering will update the view. Any possible state the view is capable of should be renderable given the right `data`.
+Updating `data` and re-rendering will update the view accordingly. Any possible state the view is capable of rendering is available by passing in the right `data`.
 
-There are no backend services, or state containers or ajax requests or business logic in the view repo - only a hierarchy of react components. Adding a feature is strictly a task of enhancing generalized components. The view should have zero knowledge of any other projects that might implement it.
+There are no backend services, or state containers or ajax requests or business logic in the view repo - only a hierarchy of react components responding to passed in data. The view is not even aware of other projects. It is built selfishly in isolation with the sole goal of modeling itself in the simplest way possible. This helps ensure that:
 
-
-- components can be built selfishly, without concern for external constraints
-- component interfaces can be minimal
-- component interfaces can be nested, hierarchical, and rigid
+- component interfaces remain minimal
+- component interfaces can be appropriately nested and hierarchical
 - component logic is limited strictly to display concerns
 - components are generalized and reusable for multiple purposes
-- components can be developed with a smaller skill set that is display-specific
+- components can be developed with a smaller display-specific skill set
 
 
-- components to be iterated independently of other parts of the app
-- components to be versioned independently of other parts of the app
-- project dependencies to be minimized to only those required for display
-- easier reuse for multiple apps
-
-
-
-
-
-
-
-#### State Repo (Redux State Container)
+#### Repo 2 of 3: State (Redux State Container)
 Redux is a state container. It is unrelated to views, or react, and can be used for many purposes. It manages the transformation of data based on defined actions. The key insight of redux is that it groups all changes of a particularly part of state in the same place, regardless of what originating actions triggered them. This makes it easier to reason about changes in state over time. Like views, the state container does well being decoupled from any other parts of the app: 
 
 actions and transformations need only be concerned with their own needs

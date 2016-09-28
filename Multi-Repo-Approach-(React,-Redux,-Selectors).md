@@ -50,7 +50,7 @@ See a full implementation on github:
   * [State](https://github.com/thinkloop/todo-redux-state) (redux state)
 
 #### View Repo (React Components)
-React, and other component-based view frameworks, are especially well suited for a system of extreme decoupling. They allow for the development of encapsulated data-driven ui components that can be composed into a single, exportable top-level component. This makes it easy to build a repo strictly dedicated to view components and rendering the view. Here is how the todo view repo [exports its interface](https://github.com/thinkloop/todo-react-components/blob/master/src/todo-react-components.js):
+React, and other component-based view frameworks, are especially well suited for a system of extreme decoupling. They allow for the development of encapsulated data-driven ui components that can be composed into a single, exportable top-level component. This makes it easy to build a repo strictly dedicated to view components. Here is how the todo view repo [exports its interface](https://github.com/thinkloop/todo-react-components/blob/master/src/todo-react-components.js):
 
 ```
 import component from './component';
@@ -65,7 +65,7 @@ export default {
 };
 ```
 
-Here is how the [final todo app](https://github.com/thinkloop/todo-app) imports and implements this exported view:
+And here is how the [todo app](https://github.com/thinkloop/todo-app) imports and implements the exported view:
 
 ```
 // import view

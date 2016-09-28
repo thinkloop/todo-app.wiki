@@ -76,7 +76,7 @@ component(htmlElement, {});
 console.log(constants);
 ```
 
-The main `component` object is a top-level component that uses react to render to the dom. A simple one could look like this:
+The main `component` object is a top-level component that renders the entire ui to the dom using react. A simple one could look like this:
 
 ```javascript
 import React from 'react';

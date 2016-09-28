@@ -38,7 +38,7 @@ The problem is, it can be difficult to identify, and consistently adhere to, the
 What if the process surrounding decoupling was more deliberate, and involved, than simply choosing where to paste code? What if the border between concerns was wide and glaring, clearly demarcating responsibilities? What if there were built-in architectural resiliency against coupling? 
 
 ### Multi Repo Approach
-Multi repo projects are projects whose various logical components are physically separated into their own complete, runnable, stand-alone projects in their own repos. Each project exports a structured interface that can be imported and implemented by any other project. They are materially separate, as well as architecturally separate and work-flow separate. They have no knowledge of each other, and can be iterated and versioned independently of each other, by different teams, with differing skill-sets. The process of putting together a final app, becomes a process of integrating defined apis; a process of deliberately and judiciously introducing coupling to specific and isolated parts of an app.
+Multi repo projects are projects whose various logical components are physically separated into their own complete, runnable, stand-alone projects in their own repos. Each project exports a structured interface that can be imported and implemented by any other project. They are materially separate, as well as architecturally separate and work-flow separate. They have no knowledge of each other, and can be iterated and versioned independently of each other, by different teams, with differing skill-sets. The process of putting together a final app, becomes a process of integrating defined apis - a process of deliberately and judiciously introducing coupling to specific and isolated parts of an app.
 
 ### 3-Repo UIs (React, Redux, Selectors)
 With the rise of structured micro-frameworks like [react](https://facebook.github.io/react/) and [redux](https://github.com/reactjs/redux), the ui has become especially well suited for a multi-repo approach. The rest of this article discusses tips and strategies for building a ui using a 3-repo approach. Also see a full todo app example on github: 
@@ -47,7 +47,7 @@ With the rise of structured micro-frameworks like [react](https://facebook.githu
   * [View Repo](https://github.com/thinkloop/todo-react-components) (react components)
   * [State Repo](https://github.com/thinkloop/todo-redux-state) (redux state)
 
-#### Repo 1 of 3: View (React Components)
+### Repo 1 of 3: View (React Components)
 React, and other component-based view frameworks, are especially well suited for a system of extreme decoupling. They allow for the development of encapsulated data-driven ui elements that can be composed into a single, exportable top-level component. This makes it easy to isolate the view into a dedicated repo that can be imported by other projects. Here is how the todo app view [exports its interface](https://github.com/thinkloop/todo-react-components/blob/master/src/todo-react-components.js):
 
 ```javascript
@@ -150,7 +150,7 @@ There are no backend services, or state containers or ajax requests or business 
 - components can be developed with a smaller display-specific skill set
 
 
-#### Repo 2 of 3: State (Redux State Container)
+### Repo 2 of 3: State (Redux State Container)
 Redux is a state container. It is unrelated to views, or react, and can be used for many purposes. It manages the transformation of data based on defined actions. The key insight of redux is that it groups all changes of a particularly part of state in the same place, regardless of what originating actions triggered them. This makes it easier to reason about changes in state over time. Like views, the state container does well being decoupled from any other parts of the app: 
 
 actions and transformations need only be concerned with their own needs

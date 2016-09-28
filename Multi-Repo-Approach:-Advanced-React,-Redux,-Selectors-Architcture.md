@@ -156,7 +156,7 @@ Since views only answers to themselves, they are free to model their data in the
 - child components should have no consideration for parent components
 - pass in any/all strings, labels, and text for more flexible component re-use
 - name things with as little specificity as possible
-- name things relative to ui elements not domain knowledge: onClickButton instead of onClickAddTodo
+- name things relative to ui elements not domain knowledge: "onClickButton" instead of "onClickAddTodo"
 - prefer props over state
 - only use local state for: forms, performance, temporary data, or special circumstances
 
@@ -172,7 +172,7 @@ Redux is a state container. It is unrelated to views, or react, and can be used 
 The state repo exports a simple interface that includes:
 
 - `state`: a snapshot of current state
-- `actions`: a list of all runnable actions that can transform state
+- `actions`: a list of all runnable actions that transform state
 - `subscribe`: a function to listen to changes in state
 
 An application can import and implement the state repo like this:
@@ -194,10 +194,18 @@ actions.todos.addTodo('demo test 1');
 actions.todos.removeTodo('3');
 ```
 
-After every action the `subscribe` callback will be invoked and the latest state will be logged to console.
+As each action completes, the `subscribe` callback will be invoked and the latest state will be logged to console.
 
+The state container has no views or ui whatsoever. It must be developed programmatically using tests and other console-level tools. It is important that the structure and shape of state remain flexible and able to fulfill the needs of many potential implementing apps. Some tips on how to structure state:
 
-### Selectors (Integration)
+- state should be flat, shallow, normalized, and flexible
+- use ids to denote relationships between objects, do not nest objects
+- state should be minimal, any value that can be derived or calculated should not be stored in state
+- prefer generic objects over arrays
+- generalize actions so they can be used for varying purposes
+- name things relative to the domain, not visual elements: "addTodo" instead of "onClickButton"
+
+### Repo 3 of 3: Integration (Selectors)
 
 Now that the pillars of an app have been developed, both completely decoupled, clean, minimal, maintainable, independent sub-systems, how can we combine them into an actual functioning app? How do we take flat, denormalized, flexible data structures coming from state, and turn them into nested, hierarchical, normalized structures that the view demands? Enter *selectors*. 
 

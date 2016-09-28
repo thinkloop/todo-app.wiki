@@ -150,6 +150,7 @@ There are no backend services, or state containers or ajax requests or business 
 - components can be developed with a smaller display-specific skill set
 
 
+Since the view only answers to itself, it is free to structure its interface in the most convenient way possible. 
 ### Repo 2 of 3: State (Redux State Container)
 Redux is a state container. It is unrelated to views, or react, and can be used for many purposes. It manages the transformation of data based on defined actions. The key insight of redux is that it groups all changes of a particularly part of state in the same place, regardless of what originating actions triggered them. This makes it easier to reason about changes in state over time. Like views, the state container does well being decoupled from any other parts of the app: 
 

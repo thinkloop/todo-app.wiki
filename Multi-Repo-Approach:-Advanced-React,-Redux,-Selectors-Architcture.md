@@ -161,12 +161,13 @@ Since views only answers to themselves, they are free to model their data in the
 - only use local state for: forms, performance, temporary data, or special circumstances
 
 ### Repo 2 of 3: State (Redux State Container)
-Redux is a state container. It is unrelated to views, or react, and can be used for many purposes. It manages the transformation of data based on defined actions. The key insight of redux is that it groups all changes of a particular part of state in the same place, regardless of what originating actions triggered them. This makes it easier to reason about changes in state over time. Like views, state does well being decoupled from any other parts of the app. This helps ensure that:
+Redux is a state container. It is unrelated to views, or react, and can be used for many purposes. It manages the transformation of data based on defined actions. The key insight of redux is that it groups all changes of a particular part of state in the same place, regardless of what originating actions triggered them. This makes it easy to reason about changes in state over time. Like views, state does well being decoupled from any other parts of the app. This helps ensure that:
 
-- state can remain minimal
-- state can remain flat, flexible and easily transformable into varying shapes for different uses
+- state remains minimal
+- state remains flat, flexible and easily transformable into varying shapes for different uses
 - actions and transformations need only be concerned with their own needs
-- state can be developed with a smaller skill set, independent of display
+- state can be developed with a smaller skill set, independent of views
+- state can be versioned and iterated independently of views
 
 The state repo exports a simple interface that includes:
 
@@ -183,15 +184,17 @@ import { state, actions, subscribe } from 'todo-redux-state';
 // listen to state changes and log them to console
 subscribe(() => console.log(state));
 
-// load todos action
+// perform an action: load todos
 actions.todos.loadTodos();
 
-// add todo action
+// perform an action: add todo
 actions.todos.addTodo('demo test 1');
 
-// remove todo action
+// perform an action: remove todo
 actions.todos.removeTodo('3');
 ```
+
+After every action the `subscribe` callback will be invoked and the latest state will be logged to console.
 
 
 ### Selectors (Integration)

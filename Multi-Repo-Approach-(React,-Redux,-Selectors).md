@@ -50,9 +50,9 @@ See a full implementation on github:
   * [State](https://github.com/thinkloop/todo-redux-state) (redux state)
 
 #### View Repo (React Components)
-React, and other component-based view frameworks, are especially well suited for a system of extreme decoupling. They allow for the development of encapsulated data-driven ui components that can be composed into a single, exportable top-level component. This makes it easy to build a repo strictly dedicated to view components. Here is how the todo view repo [exports its interface](https://github.com/thinkloop/todo-react-components/blob/master/src/todo-react-components.js):
+React, and other component-based view frameworks, are especially well suited for a system of extreme decoupling. They allow for the development of encapsulated data-driven ui components that can be composed into a single, exportable top-level component. This makes it easy to build dedicated repos for view components that expose a clean interface. Here is how the todo view [exports its interface](https://github.com/thinkloop/todo-react-components/blob/master/src/todo-react-components.js):
 
-```
+```javascript
 import component from './component';
 import * as TODO_STATUSES from './todos/constants/statuses';
 
@@ -65,22 +65,22 @@ export default {
 };
 ```
 
-And here is how the [todo app](https://github.com/thinkloop/todo-app) imports and implements the exported view:
+And here is how the [todo app](https://github.com/thinkloop/todo-app) implements the exported view:
 
-```
+```javascript
 // import view
 import { component, constants } from 'todo-react-components'; 
 
-// render entire ui
+// render entire ui with empty data
 component(htmlElement, {});
 
 // dump available constants
 console.log(constants);
 ```
 
-The `component` object is a top-level component that uses react to render the entire display on screen. A simplified version of the code looks like this:
+The `component` object is a top-level component that renders the entire ui to the dom using react. It accepts an html element and data object as input. A simplified version looks like this:
 
-```
+```javascript
 import React from 'react';
 import { render } from 'react-dom';
 
@@ -93,11 +93,18 @@ export default function (appElement, data) {
 			siteHeader={ data.siteHeader }
 		/>;
 
-	// render to dom
+	// render to dom using react
 	render(page, appElement);
 }
 ```
 
+The `data` object is a single generic object that holds the entire state of the ui. In the case of the todo view, a full snapshot of state might look like this:
+
+```
+
+```
+
+There are no backend services, or state containers or ajax requests or business logic in the view repo, just react components. Adding a feature is strictly 
 
 
 - components can be built selfishly, without concern for external constraints

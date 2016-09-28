@@ -84,7 +84,7 @@ import { render } from 'react-dom';
 
 import TodosPage from './todos/todos-page';
 
-export default function (appElement, data) {
+export default function (htmlElement, data) {
 	let page = <TodosPage
 			className="todos-page"
 			{ ...data.todos }
@@ -92,7 +92,7 @@ export default function (appElement, data) {
 		/>;
 
 	// render to dom using react
-	render(page, appElement);
+	render(page, htmlElement);
 }
 ```
 

@@ -4,8 +4,8 @@
 
 ### Views vs. Data
 UIs can be seen as having two distinct parts: 
-* **views:** components, html elements, layout, style, etc.
-* **data:** text, labels, event handlers, class names, properties, etc.
+- **views:** components, html elements, layout, style, etc.
+- **data:** text, labels, event handlers, class names, properties, etc.
 
 Data populates views and allows them to be interactive, while views render visual elements on screen, and define the range of possible interactivity. Example of data and view:
 
@@ -22,15 +22,15 @@ const data = {
 
 It is very beneficial for views and data to remain as decoupled and separate as possible. This allows for:
 
-* easier modification and reuse of views
-* easier modification and reuse of data
-* lower maximum complexity of code
-* separation of concerns
-* separation of skills
+- easier modification and reuse of views
+- easier modification and reuse of data
+- lower maximum complexity of code
+- separation of concerns
+- separation of skills
 
 Which lead to the most important goals of code design:
-* fast iterability
-* easy maintainability
+- fast iterability
+- easy maintainability
 
 ### Coupling is the Devil
 The problem is, it can be difficult to identify, and consistently adhere to, the right division of responsibilities - especially given the way we structure our apps. The current state-of-the-art is to have a monolithic ui project broken into folders that demarcate concerns (i.e. actions, components, etc.). The right code should go in the right folders, but the app runs with few repercussions either way (other than the gradual buildup of debilitating technical debt). Deciding on abstractions becomes a delicate skill-driven task of subtleties with little support or guidance. Eventually logic leaks between concerns, the lines muddy, the cycle repeats, and a refactor is required. I would argue that managing coupling is the single most difficult and important responsibility of a lead engineer or architect.
@@ -43,9 +43,9 @@ Multi repo projects are projects whose various logical components are physically
 ### 3-Repo UIs (React, Redux, Selectors)
 With the rise of structured micro-frameworks like [react](https://facebook.github.io/react/) and [redux](https://github.com/reactjs/redux), the ui has become especially well suited for a multi-repo approach. The rest of this article discusses building a ui using 3-repos, with a complete todo app example available on github: 
 
-* [Todo App Repo](https://github.com/thinkloop/todo-app) (integration selectors)
-  * [View Repo](https://github.com/thinkloop/todo-react-components) (react components)
-  * [State Repo](https://github.com/thinkloop/todo-redux-state) (redux state)
+- [Todo App Repo](https://github.com/thinkloop/todo-app) (integration selectors)
+  - [View Repo](https://github.com/thinkloop/todo-react-components) (react components)
+  - [State Repo](https://github.com/thinkloop/todo-redux-state) (redux state)
 
 ### Repo 1 of 3: View (React Components)
 React, and other component-based view frameworks, are very well suited for a system of extreme decoupling. They allow for the development of encapsulated data-driven ui elements that can be composed into a single, exportable top-level component. This makes it easy to isolate entire views that can later be imported by other projects. Here is how the todo view repo [exports its interface](https://github.com/thinkloop/todo-react-components/blob/master/src/todo-react-components.js):
@@ -151,28 +151,24 @@ There are no backend services, or state containers or ajax requests or business 
 
 Since views only answers to themselves, they are free to model their data in the most convenient ways possible. Some tips to maintain a clean interface:
 
-* de-structure objects into individual props as you descend down the hierarchy tree
-* group inner component interfaces into higher-level objects as you climb up the hierarchy tree
-* child components should have no consideration for parent components
-* pass in any/all strings, labels, and text for more flexible component re-use
-* name things with as little specificity as possible
-* name things relative to ui elements not domain knowledge: onClickButton instead of onClickAddTodo
-* prefer props over state
-* only use local state for: forms, performance, temporary data, or special circumstances
+- de-structure objects into individual props as you descend down the hierarchy tree
+- group inner component interfaces into higher-level objects as you climb up the hierarchy tree
+- child components should have no consideration for parent components
+- pass in any/all strings, labels, and text for more flexible component re-use
+- name things with as little specificity as possible
+- name things relative to ui elements not domain knowledge: onClickButton instead of onClickAddTodo
+- prefer props over state
+- only use local state for: forms, performance, temporary data, or special circumstances
 
 ### Repo 2 of 3: State (Redux State Container)
-Redux is a state container. It is unrelated to views, or react, and can be used for many purposes. It manages the transformation of data based on defined actions. The key insight of redux is that it groups all changes of a particularly part of state in the same place, regardless of what originating actions triggered them. This makes it easier to reason about changes in state over time. Like views, the state container does well being decoupled from any other parts of the app: 
+Redux is a state container. It is unrelated to views, or react, and can be used for many purposes. It manages the transformation of data based on defined actions. The key insight of redux is that it groups all changes of a particularly part of state in the same place, regardless of what originating actions triggered them. This makes it easier to reason about changes in state over time. Like views, state does well being decoupled from any other parts of the app. This helps ensure that:
 
-actions and transformations need only be concerned with their own needs
-state can remain flat, flexible and easily transformable into varying shapes for different uses
-state can be developed with a smaller skill set, independent of display
-To that end, the state container can also be separated into an independent project, complete with its own repo. This would additionally allow for:
+- state can remain minimal
+- state can remain flat, flexible and easily transformable into varying shapes for different uses
+- actions and transformations need only be concerned with their own needs
+- state can be developed with a smaller skill set, independent of display
 
-state to be iterated independently of other parts of the app
-state to be versioned independently of other parts of the app
-project dependencies to be minimized to only those required for state
-easier reuse with multiple uis
-For a complete example of an independent state project, see the [todo-redux-state](https://github.com/thinkloop/todo-redux-state) repo on github.
+
 
 ### Selectors (Integration)
 

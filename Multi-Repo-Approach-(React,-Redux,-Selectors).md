@@ -41,7 +41,7 @@ What if the process surrounding decoupling was more deliberate, and involved, th
 Multi repo projects are projects whose various logical components are physically separated into their own complete, runnable, stand-alone projects in their own repos. Each project exports a structured interface that can be imported and implemented by any other project. They are materially separate, as well as architecturally separate and work-flow separate. They have no knowledge of each other, and can be iterated and versioned independently of each other, by different teams, with differing skill-sets. The process of putting together a final app, becomes a process of integrating defined apis; a process of deliberately and judiciously introducing coupling to specific and isolated parts of an app.
 
 ### 3-Repo UIs (React, Redux, Selectors)
-I specialize in the ui. The rest of this article will discuss how to build an using a 3-repo app approach and my favorite stack [react](https://facebook.github.io/react/), [redux](https://github.com/reactjs/redux) and selectors. 
+I specialize in the ui. The rest of this article will discuss how to build an app using a 3-repo approach, and my favorite stack [react](https://facebook.github.io/react/), [redux](https://github.com/reactjs/redux) and selectors. 
 
 See a full implementation on github: 
 
@@ -50,11 +50,57 @@ See a full implementation on github:
   * [State](https://github.com/thinkloop/todo-redux-state) (redux state)
 
 #### View Repo (React Components)
-> *see the working example: [todo-react-components](https://github.com/thinkloop/todo-react-components)*
+React, and other component-based view frameworks, are especially well suited for a system of extreme decoupling. They allow for the development of encapsulated data-driven ui components that can be composed into a single, exportable top-level component. Here is how the [todo app view](https://github.com/thinkloop/todo-react-components) example [exports its interface](https://github.com/thinkloop/todo-react-components/blob/master/src/todo-react-components.js):
 
-React, and other component-based view frameworks, are especially well suited for a system of extreme decoupling. They allow for the development of encapsulated data-driven ui components that can be composed into a single top-level component. 
+```
+// import top-level component that renders the app
+import component from './component';
 
-nested that render on screen. Like any view layer, it is very beneficial for it to be as decoupled as possible from other parts of the app. This helps keep iteration fast, easy and cheap:
+// import view-specific constants
+import * as TODO_STATUSES from './todos/constants/statuses';
+
+// export api for other apps to use
+export default {
+	component,
+	constants: {
+		TODO_STATUSES
+	}
+};
+```
+
+Here is how the [final todo app](https://github.com/thinkloop/todo-app) imports and implements the exported view:
+
+```
+// import view
+import { component, constants } from 'todo-react-components'; 
+
+// render entire ui
+component(htmlElement, {});
+
+// dump available constants
+console.log(constants);
+```
+
+`component` is the top-level component that uses react to render display to the screen:
+
+```
+import React from 'react';
+import { render } from 'react-dom';
+
+import TodosPage from './todos/todos-page';
+
+export default function (appElement, data) {
+	let page = <TodosPage
+			className="todos-page"
+			{ ...data.todos }
+			siteHeader={ data.siteHeader }
+		/>;
+
+	render(page, appElement);
+}
+```
+
+
 
 - components can be built selfishly, without concern for external constraints
 - component interfaces can be minimal
@@ -69,42 +115,13 @@ nested that render on screen. Like any view layer, it is very beneficial for it 
 - project dependencies to be minimized to only those required for display
 - easier reuse for multiple apps
 
-The project would export a top-level view component, that would be imported by a 3rd party implementer: 
-
-```javascript
-
-import { component } from 'my-components';
-
-```
-
-To render the ui, the top-level `component` would be invoked:
-
-```javascript
-
-// import the ui
-
-import { component } from 'my-components';
 
 
 
-const domElement = document.getElementById('app');
-
-const state = {};
 
 
 
-// render the entire ui in the specified dom element using the provided state
-
-component(domElement, state);
-
-```
-
-For a complete example of an independent view project, see the [todo-react-components](https://github.com/thinkloop/todo-react-components) repo on github.
-
-
-
-### State (Redux State Container)
-
+#### State Repo (Redux State Container)
 Redux is a state container. It is unrelated to views, or react, and can be used for many purposes. It manages the transformation of data based on defined actions. The key insight of redux is that it groups all changes of a particularly part of state in the same place, regardless of what originating actions triggered them. This makes it easier to reason about changes in state over time. Like views, the state container does well being decoupled from any other parts of the app: 
 
 actions and transformations need only be concerned with their own needs

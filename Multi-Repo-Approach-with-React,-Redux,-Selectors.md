@@ -231,8 +231,8 @@ Selectors are functions that take state (nothing else), and return view-specific
 
 ```json
 {
-   "#123": { description: "buy groceries" },
-   "#456": { description: "book flight" }
+   "#123": { "description": "buy groceries" },
+   "#456": { "description": "book flight" }
 }
 ```
 
@@ -240,8 +240,8 @@ But the view required an array of todos like this:
 
 ```json
 [
-   { id: "#123", description: "buy groceries" },
-   { id: "#456", description: "book flight" }
+   { "id": "#123", "description": "buy groceries" },
+   { "id": "#456", "description": "book flight" }
 ]
 ```
 

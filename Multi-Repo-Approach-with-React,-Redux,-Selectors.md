@@ -265,7 +265,7 @@ export default function () {
 }
 ```
 
-Whenever the selector is called, the function reruns and returns the correct value, even if the underlying state has changed. Similarly, given the same state, a selector will always return the same value.
+Whenever the selector is called, the function reruns and returns the correct value, even if underlying state changed. Similarly, given the same state, a selector will always return the same value.
 
 #### Memoization
 Since state should **never** store derived or calculated values, a lot of the final data depends on calculations in selectors. Sometimes those calculations can be expensive, and sometimes selectors are called multiple times between state changes. This causes situations where expensive calculations are executed over and over to return the same values - which can quickly degrade an app.

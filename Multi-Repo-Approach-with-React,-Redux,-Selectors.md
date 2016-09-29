@@ -256,9 +256,7 @@ Our selector would take the relevant state and transform it into the final shape
 * todos selector
 */
 
-import { state } from 'todo-redux-state';
-
-export default function () {
+export default function (state) {
 
 	// get relevant state
 	const { todos } = state;
@@ -288,10 +286,9 @@ An optimal pattern for selectors is to break them up into two functions: one for
 */
 
 import memoizerific from 'memoizerific';
-import { state } from 'todo-redux-state';
 
 // entry point, gathers state and runs memoized function
-export default function () {
+export default function (state) {
 	
 	// get relevant state
 	const { todos } = state;

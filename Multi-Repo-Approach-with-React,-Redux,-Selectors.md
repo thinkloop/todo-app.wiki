@@ -312,5 +312,17 @@ export const selectTodos = memoizerific(1)((todos) => {
 
 Computations are moved to a separate memoized function that only runs when `todos` have changed, otherwise it  returns the cached result. Additionally, since cached results refer to the exact same object, they can be used later on in the view to minimize re-renders.
 
+#### Selector guidelines
+Following are some guidelines for building good selectors:
+
+- selectors should be deterministic and free of side-effects
+- selectors should only operate on state and constants
+- selectors can be used by other selectors
+- selectors should memoize all computation
+
 ### Conclusion
-Breaking apart a ui into multiple projects in multiple repos that leverage structured frameworks like react and redux, offers tremendous advantages in architecture, workflow and maintainability. 
+Breaking apart a ui into multiple projects in multiple repos that leverage structured frameworks like react and redux, offers tremendous advantages in architecture, workflow and maintainability. For a complete example of a 3-repo ui, see the todo app example on github:
+
+- [Todo App Repo](https://github.com/thinkloop/todo-app) (integration selectors)
+  - [View Repo](https://github.com/thinkloop/todo-react-components) (react components)
+  - [State Repo](https://github.com/thinkloop/todo-redux-state) (redux state)

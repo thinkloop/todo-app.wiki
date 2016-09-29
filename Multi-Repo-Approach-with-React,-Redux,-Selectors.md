@@ -270,9 +270,9 @@ Whenever the selector is called, the function reruns and returns the correct val
 #### Memoization
 Since state should **never** store derived or calculated values, a lot of the final data depends on calculations in selectors. Sometimes those calculations can be expensive, and sometimes selectors are called multiple times between state changes. This causes situations where expensive calculations are executed over and over to return the same values - which can quickly degrade an app.
 
-What would be better is if selectors cached results for the same state. In computer science this is called [memoization](https://github.com/thinkloop/memoizerific): "the process of caching function results, so that they can be returned cheaply without re-running the function when it is called again with the same arguments".
+What would be better is if selectors cached results given the same state. In computer science this is called [memoization](https://github.com/thinkloop/memoizerific): "the process of caching function results, so that they can be returned cheaply without re-running the function when it is called again with the same arguments".
 
-An optimal pattern for selectors is to break them up into two functions: one for the interface, a second memoized function for the calculations. The previous example would be re-written like this:
+An optimal pattern for selectors is to break them up into two functions: one for the interface, and a second memoized function for the calculations. The previous example would be re-written like this:
 
 ```javascript
 /*
@@ -285,14 +285,14 @@ import { state } from 'todo-redux-state';
 export default function () {
 	
 	// get relevant state
-	const { todos, searchPhrase } = state;
+	const { todos } = state;
 	
 	// run memoized function
-	return selectTodos(todos, searchPhrase);
+	return selectTodos(todos);
 }
 
 // memoized function that houses all computation
-export const selectTodos = memoizerific(1)((todos, searchPhrase) => {
+export const selectTodos = memoizerific(1)((todos) => {
 	
 	// run expensive computation
 	return Object.keys(todos).map(key => {
@@ -304,5 +304,5 @@ export const selectTodos = memoizerific(1)((todos, searchPhrase) => {
 });
 ```
 
-Computations are moved to a separate memoized function that only runs when `todos` or `searchPhrase` have changed, otherwise it instantly returns the cached result. Additionally, since cached results refer to the exact same object, they can be compared cheaply in react using strict equality to minimize re-renders.
+Computations are moved to a separate memoized function that only runs when `todos` have changed, otherwise it instantly returns the cached result. Additionally, since cached results refer to the exact same object, they can be used later on in the view to minimize re-renders.
 

@@ -64,7 +64,7 @@ See a complete example of a 3-repo todo app on github:
   - [State Repo](https://github.com/thinkloop/todo-redux-state) (redux state)
 
 ### Repo 1 of 3: View (React Components)
-React, and other component-based view frameworks, enable the development of encapsulated data-driven ui elements that can be composed into a single, exportable top-level component. They make it easy to share the entire view contained within a repo. This is how the todo view repo [exports its interface](https://github.com/thinkloop/todo-react-components/blob/master/src/todo-react-components.js):
+React, and other component-based view frameworks, enable the development of encapsulated data-driven ui elements that can be composed into a single, exportable top-level component. They make it easy to share an entire view contained within a repo. This is how the todo view repo [exports its interface](https://github.com/thinkloop/todo-react-components/blob/master/src/todo-react-components.js):
 
 ```javascript
 import component from './component';
@@ -73,6 +73,7 @@ import * as TODO_STATUSES from './todos/constants/statuses';
 // export api for other apps to use
 export default {
 	component,
+
 	constants: {
 		TODO_STATUSES
 	}
@@ -155,7 +156,7 @@ Notice that it accepts an html element, and a `data` object as input. The `data`
 }
 ```
 
-If `component` is re-invoked with different `data`, the ui will re-render showing an updated display.
+If `data` changes and `component` is re-invoked, the ui will re-render showing the updated display.
 
 There are no backend services, or state containers or ajax requests or business logic in the view repo - only a hierarchy of react components responding to passed in data. The view is built selfishly in isolation with the sole goal of modeling itself in the simplest possible way. This helps ensure that:
 

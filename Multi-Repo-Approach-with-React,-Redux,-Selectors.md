@@ -217,7 +217,9 @@ actions.todos.removeTodo('3');
 
 As each action completes, the `subscribe` callback is invoked logging the latest state to console.
 
-The state container has no views or ui. It must be developed programmatically using tests and other console-based tools. This allows it to be focused on its primary function of producing flexible and minimal state that can fulfill the needs of potentially many implementations. Guidelines:
+The state container has no views or ui. It must be developed programmatically using tests and other console-based tools. This allows it to be focused on its primary function of producing flexible and minimal state that can fulfill the needs of potentially many implementations. 
+
+Guidelines for developing flexible state:
 
 - state should be flat, shallow, normalized, and flexible
 - prefer objects over arrays

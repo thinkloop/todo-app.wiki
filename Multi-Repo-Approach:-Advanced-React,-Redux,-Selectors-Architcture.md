@@ -49,7 +49,7 @@ UIs are especially well-suited for a multi-repo approach. Their differing concer
 - build and deploy processes
 - folder structures
 
-It makes sense to have multiple repos regardless of the architectural decoupling. The rise of structured micro-frameworks like [react](https://facebook.github.io/react/) and [redux](https://github.com/reactjs/redux) make it easy. I build uis in 3-repos:
+It makes sense to have multiple repos, regardless of the architectural decoupling. The rise of structured micro-frameworks like [react](https://facebook.github.io/react/) and [redux](https://github.com/reactjs/redux) make it easy. I build uis in 3-repos:
 
 - **view**: react components
 - **state**: redux state container

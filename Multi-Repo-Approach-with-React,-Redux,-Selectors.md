@@ -224,7 +224,7 @@ The state container has no views or ui. It must be developed programmatically us
 - name things relative to the domain, not visual elements: "addTodo" instead of "onClickButton"
 
 ### Repo 3 of 3: Integration (Selectors)
-Now that we have the two pillars of view and state in a beautiful, maintainable, decoupled form, how do we combine them into an actual functioning app? How do we take simple, flat, shallow state and use it to power a view that demands rich, hierarchical, nested data?
+Now that we have the two pillars of view and state in beautiful, maintainable, decoupled forms, how do we combine them into an actual functioning app? How do we take simple, flat, shallow state and use it to power a view that demands rich, hierarchical, nested data?
 
 #### Selectors, the unsung hero of app development
 Selectors are functions that take state (nothing else), and return view-specific structures. For example, the following selector builds a label out of `activePage` state:

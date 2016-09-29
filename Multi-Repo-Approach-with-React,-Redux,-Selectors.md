@@ -227,7 +227,25 @@ The state container has no views or ui. It must be developed programmatically us
 Now that we have the two pillars of view and state in beautiful, maintainable, decoupled forms, how do we combine them into an actual functioning app? How do we take simple, flat, shallow state and use it to power a view that demands rich, hierarchical, nested data?
 
 #### Selectors, the unsung hero of app development
-Selectors are functions that take state (nothing else), and return view-specific structures. For example, the following selector builds a label out of `activePage` state:
+Selectors are functions that take state (nothing else), and return view-specific structures. For example, say our state had a collection of todos like this:
+
+```json
+{
+   '#123': { description: 'buy groceries' },
+   '#456': { description: 'book flight' }
+}
+```
+
+But the view required an array of todos like this:
+
+```json
+[
+   { id: '#123', description: 'buy groceries' },
+   { id: '#456', description: 'book flight' }
+]
+```
+
+Our selector would take the relevant state and transform it into the final form the view requires:
 
 ```javascript
 import { state } from 'todo-redux-state';
@@ -235,14 +253,19 @@ import { state } from 'todo-redux-state';
 export default function () {
 
 	// get relevant state
-	const { activePage } = state;
+	const { todos } = state;
 	
-	// generate and return label
-	return `${activePage} is active`;
+	// generate view-specific structure
+	return Object.keys(todos).map(key => {
+		return {
+			id: key,
+			description: todos[key].description
+		};
+	});
 }
 ```
 
-Whenever that label is needed, the selector is called and the value is returned. If underlying state changes, the selector will return an updated value. Given the same state, the selector will always return the same value.
+Whenever the view (or other selectors) need the list of todos, they invoke the selector and the latest structure is returned. Since the selector is a function, it will always generate up to date structures, even when underlying state changes. Similarly, given the same state, the selector will always return the same value.
 
 Sometimes selectors become popular and get called many times between state changes (by ui elements or other selectors). Every time they are called, they re-run and re-calculate using the same underlying state, returning the same results. With expensive selectors, this can quickly start to degrade the app. A common example would be the selector that returns the app's main list of "things" (todos, books, cars, movies, ...). This often involves transforming, sorting, filtering, and paginating a large set of data - not stuff you want running multiple times a frame:
 

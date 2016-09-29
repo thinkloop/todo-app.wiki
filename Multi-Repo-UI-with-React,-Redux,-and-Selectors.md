@@ -1,3 +1,5 @@
+*See the code on github: [todo-app](https://github.com/thinkloop/todo-app) - [todo-redux-state](https://github.com/thinkloop/todo-redux-state) - [todo-react-components](https://github.com/thinkloop/todo-react-components)*
+
 ### Views vs. Data
 UIs can be seen as having two distinct parts: 
 - **views:** components, html elements, layout, style, etc.
@@ -323,5 +325,5 @@ Breaking apart a ui into multiple projects in multiple repos that leverage struc
   - [View Repo](https://github.com/thinkloop/todo-react-components) (react components)
   - [State Repo](https://github.com/thinkloop/todo-redux-state) (redux state)
 
-*See the code on github: [todo-app](https://github.com/thinkloop/todo-app), [todo-redux-state](https://github.com/thinkloop/todo-redux-state), [todo-react-components](https://github.com/thinkloop/todo-react-components)*
+
 

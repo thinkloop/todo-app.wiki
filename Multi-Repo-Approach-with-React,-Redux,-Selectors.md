@@ -228,7 +228,7 @@ Guidelines for developing flexible state:
 - name things relative to the domain, not visual elements: "addTodo" instead of "onClickButton"
 
 ### Repo 3 of 3: Integration (Selectors)
-Now that we have the two pillars of an app in a beautiful, maintainable, and decoupled form, how do we combine them into an actual functioning app? How do we use simple, flat, shallow state to power views that demand rich, hierarchical, nested data? This is the primary duty of the 3rd and final repo.
+Now that we have the two pillars of an app in a beautiful, maintainable, and decoupled form, how do we combine them into an actual functioning app? How do we use simple, flat, shallow state to power views that demand rich, hierarchical, nested data? That is the primary function of this 3rd and final repo.
 
 #### Selectors: the unsung hero of app development
 Selectors are functions that take state, and return view-specific structures. For example, say our state had a collection of todos like this:

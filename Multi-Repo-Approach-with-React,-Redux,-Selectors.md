@@ -230,7 +230,7 @@ Guidelines for developing flexible state:
 ### Repo 3 of 3: Integration (Selectors)
 Now that we have the two pillars of an app in a beautiful, maintainable, and decoupled form, how do we combine them into an actual functioning app? How do we use simple, flat, shallow state to power views that demand rich, hierarchical, nested data? That is the primary function of this 3rd and final repo.
 
-#### Selectors: the unsung hero of app development
+#### Selectors: the unsung heros of app development
 Selectors are functions that take state, and return view-specific structures. For example, say our state had a collection of todos like this:
 
 ```json
@@ -273,7 +273,7 @@ export default function () {
 }
 ```
 
-Whenever the selector is called, the function reruns on the latest state and returns the correct value. Given the same state, a selector will always return the same value.
+Whenever the selector is called, the function runs on the latest state and returns the correct value. Given the same state, a selector will always return the same value.
 
 #### Memoization
 Since state should **never** store derived or calculated values, a lot of the final data depends on calculations in selectors. Sometimes those calculations can be expensive, and sometimes selectors are called multiple times between state changes. This causes situations where expensive calculations are executed over and over to return the same values - which can quickly degrade an app.

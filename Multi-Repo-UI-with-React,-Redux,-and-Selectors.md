@@ -1,4 +1,4 @@
-*See the code on github: [todo-app](https://github.com/thinkloop/todo-app) - [todo-redux-state](https://github.com/thinkloop/todo-redux-state) - [todo-react-components](https://github.com/thinkloop/todo-react-components)*
+*(See the code on github: [todo-app](https://github.com/thinkloop/todo-app) - [todo-redux-state](https://github.com/thinkloop/todo-redux-state) - [todo-react-components](https://github.com/thinkloop/todo-react-components))*
 
 ### Views vs. Data
 UIs can be seen as having two distinct parts: 

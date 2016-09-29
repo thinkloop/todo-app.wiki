@@ -230,12 +230,12 @@ Now that we have the two pillars of view and state in a beautiful, maintainable,
 Selectors are functions that take state (nothing else), and return view-specific structures. For example, the following selector builds a label out of `activePage` state:
 
 ```javascript
-import todoReduxState from 'todo-redux-state';
+import { state } from 'todo-redux-state';
 
 export default function () {
 
 	// get relevant state
-	const { activePage } = todoReduxState.state;
+	const { activePage } = state;
 	
 	// generate and return label
 	return `${activePage} is active`;
@@ -251,10 +251,10 @@ Sometimes selectors become popular and get called many times between state chang
 * BAD - this selector is expensive and re-computes every time it is called
 */
 
-import todoReduxState from 'todo-redux-state';
+import { state } from 'todo-redux-state';
 
 export default function () {
-	const { todos, searchPhrase } = todoReduxState.state;
+	const { todos, searchPhrase } = state;
 	
 	return Object.keys(todos)
 				
@@ -278,13 +278,13 @@ What is needed is a function cache that returns the same results, given the same
 * GOOD - computations only happen when state changes
 */
 import memoizerific from 'memoizerific';
-import todoReduxState from 'todo-redux-state';
+import { state } from 'todo-redux-state';
 
 // entry point, gathers state and runs memoized function
 export default function () {
 	
 	// get relevant state
-	const { todos, searchPhrase } = todoReduxState.state;
+	const { todos, searchPhrase } = state;
 	
 	// run memoized function
 	return selectTodos(todos, searchPhrase);

@@ -139,23 +139,24 @@ Notice that it accepts an html element, and a `data` object as input. The `data`
 }
 ```
 
-Changing `data` and re-rendering will update the view accordingly. Any possible state the view is capable of rendering is available by passing in the right `data`.
+If `component` is re-invoked with different `data`, the ui will re-render showing an updated display.
 
-There are no backend services, or state containers or ajax requests or business logic in the view repo - only a hierarchy of react components responding to passed in data. The view is not even aware of other projects. It is built selfishly in isolation with the sole goal of modeling itself in the simplest way possible. This helps ensure that:
+There are no backend services, or state containers or ajax requests or business logic in the view repo - only a hierarchy of react components responding to passed in data. The view is built selfishly in isolation with the sole goal of modeling itself in the simplest possible way. This helps ensure that:
 
 - component interfaces remain minimal
-- component interfaces can be appropriately nested and hierarchical
-- component logic is limited strictly to display concerns
+- component logic is limited to display concerns
 - components are generalized and reusable for multiple purposes
 - components can be developed with a smaller display-specific skill set
 
-Since views only answers to themselves, they are free to model their data in the most convenient ways possible. Some tips to maintain a clean interface:
+Some additional tips to maintain clean interfaces:
 
 - de-structure objects into individual props as you descend down the hierarchy tree
 - group inner component interfaces into higher-level objects as you climb up the hierarchy tree
-- child components should have no consideration for parent components
-- pass in any/all strings, labels, and text for more flexible component re-use
-- name things with as little specificity as possible
+- child components should have no knowledge of parent components
+- prefer nested, hierarchical, denormalized data
+- prefer arrays over objects
+- pass in all strings, labels, and text for more flexible component re-use
+- name things with as little specificity as possible, but no less
 - name things relative to ui elements not domain knowledge: "onClickButton" instead of "onClickAddTodo"
 - prefer props over state
 - only use local state for: forms, performance, temporary data, or special circumstances

@@ -52,7 +52,7 @@ It makes sense to use multiple repos, even without considering the architectural
 I recommend building uis in 3-repos:
 
 1. **view**: react components
-2. **state**: redux state container
+2. **state**: redux container
 3. **integration**: selectors
 
 See a complete example of a 3-repo todo app on github: 
@@ -179,7 +179,7 @@ Some tips to maintain clean interfaces:
 - prefer props over state
 - only use local state for: forms, performance, temporary data, or special circumstances
 
-### Repo 2 of 3: State (Redux State Container)
+### Repo 2 of 3: State (Redux Container)
 Redux is a state container. It is unrelated to views, or react, and can be used for many purposes. It manages the transformation of data based on defined actions. The key insight of redux is that it groups all changes of a particular part of state in the same place, regardless of what originating actions triggered them. This makes it easy to reason about changes over time. Like views, state does well being decoupled from other parts of the app. This helps ensure that:
 
 - state remains minimal

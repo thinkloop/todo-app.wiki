@@ -62,7 +62,7 @@ See a complete example of a 3-repo todo app on github:
   - [State Repo](https://github.com/thinkloop/todo-redux-state) (redux state)
 
 ### Repo 1 of 3: View (React Components)
-React, and other component-based view frameworks, enable the development of encapsulated data-driven ui elements that can be composed into a single, exportable top-level component. That makes it easy to export complete uis, that other apps can import. Here is how the todo view repo [exports its interface](https://github.com/thinkloop/todo-react-components/blob/master/src/todo-react-components.js):
+React, and other component-based view frameworks, enable the development of encapsulated data-driven ui elements that can be composed into a single, exportable top-level component. That makes it easy for a repo to export a complete ui, that can be imported and implemented by other apps. Here is how the todo view repo [exports its interface](https://github.com/thinkloop/todo-react-components/blob/master/src/todo-react-components.js):
 
 ```javascript
 import component from './component';

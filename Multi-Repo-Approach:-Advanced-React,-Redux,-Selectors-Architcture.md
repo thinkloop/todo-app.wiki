@@ -162,15 +162,14 @@ Some tips to maintain clean interfaces:
 - only use local state for: forms, performance, temporary data, or special circumstances
 
 ### Repo 2 of 3: State (Redux State Container)
-Redux is a state container. It is unrelated to views, or react, and can be used for many purposes. It manages the transformation of data based on defined actions. The key insight of redux is that it groups all changes of a particular part of state in the same place, regardless of what originating actions triggered them. This makes it easy to reason about changes in state over time. Like views, state does well being decoupled from any other parts of the app. This helps ensure that:
+Redux is a state container. It is unrelated to views, or react, and can be used for many purposes. It manages the transformation of data based on defined actions. The key insight of redux is that it groups all changes of a particular part of state in the same place, regardless of what originating actions triggered them. This makes it easy to reason about changes over time. Like views, state does well being decoupled from other parts of the app. This helps ensure that:
 
 - state remains minimal
-- state remains flat, flexible and easily transformable into varying shapes for different uses
-- actions and transformations need only be concerned with their own needs
+- state remains flat, flexible and easily transformable into different shapes for varying uses
 - state can be developed with a smaller skill set, independent of views
 - state can be versioned and iterated independently of views
 
-The state repo exports a simple interface that includes:
+The state repo exports a simple interface that includes the following properties:
 
 - `state`: a snapshot of current state
 - `actions`: a list of all runnable actions that transform state
@@ -195,15 +194,14 @@ actions.todos.addTodo('demo test 1');
 actions.todos.removeTodo('3');
 ```
 
-As each action completes, the `subscribe` callback will be invoked and the latest state will be logged to console.
+As each action completes, the `subscribe` callback is invoked logging the latest state to console.
 
-The state container has no views or ui whatsoever. It must be developed programmatically using tests and other console-level tools. It is important that the structure and shape of state remain flexible and able to fulfill the needs of many potential implementing apps. Some tips on how to structure state:
+The state container has no views or ui. It must be developed programmatically using tests and other console-based tools. This allows it to be focused on its primary function of exporting maximally flexible and minimal state, able to fulfill the needs of potentially many implementations. Guidelines:
 
 - state should be flat, shallow, normalized, and flexible
-- use ids to denote relationships between objects, do not nest objects
-- state should be minimal, any value that can be derived or calculated should not be stored in state
-- prefer generic objects over arrays
-- generalize actions so they can be used for varying purposes
+- prefer objects over arrays
+- avoid nesting objects, use ids to denote relationships
+- any value that can be derived or calculated should not be stored in state
 - name things relative to the domain, not visual elements: "addTodo" instead of "onClickButton"
 
 ### Repo 3 of 3: Integration (Selectors)

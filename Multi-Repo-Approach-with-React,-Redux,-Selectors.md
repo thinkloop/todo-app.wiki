@@ -224,10 +224,10 @@ The state container has no views or ui. It must be developed programmatically us
 - name things relative to the domain, not visual elements: "addTodo" instead of "onClickButton"
 
 ### Repo 3 of 3: Integration (Selectors)
-Now that we have the two pillars of an app in a beautiful, maintainable, and decoupled form, how do we combine them into an actual functioning app? How do we take simple, flat, shallow state and use it to power views that demand rich, hierarchical, nested data? This is the primary function of the 3rd and final repo.
+Now that we have the two pillars of an app in a beautiful, maintainable, and decoupled form, how do we combine them into an actual functioning app? How do we use simple, flat, shallow state to power views that demand rich, hierarchical, nested data? This is the primary duty of the 3rd and final repo.
 
 #### Selectors: the unsung hero of app development
-Selectors are functions that take state (nothing else), and return view-specific structures. For example, say our state had a collection of todos like this:
+Selectors are functions that take state, and return view-specific structures. For example, say our state had a collection of todos like this:
 
 ```json
 {
@@ -248,6 +248,10 @@ But the view required an array of todos like this:
 Our selector would take the relevant state and transform it into the final shape for the view:
 
 ```javascript
+/*
+* todos selector
+*/
+
 import { state } from 'todo-redux-state';
 
 export default function () {
@@ -265,19 +269,20 @@ export default function () {
 }
 ```
 
-Whenever the selector is called, the function reruns and returns the correct value, even if underlying state changed. Similarly, given the same state, a selector will always return the same value.
+Whenever the selector is called, the function reruns on the latest state and returns the correct value. Given the same state, a selector will always return the same value.
 
 #### Memoization
 Since state should **never** store derived or calculated values, a lot of the final data depends on calculations in selectors. Sometimes those calculations can be expensive, and sometimes selectors are called multiple times between state changes. This causes situations where expensive calculations are executed over and over to return the same values - which can quickly degrade an app.
 
 What would be better is if selectors cached results when given the same state. In computer science this is called [memoization](https://github.com/thinkloop/memoizerific): "the process of caching function results, so that they can be returned cheaply without re-running the function when it is called again with the same arguments".
 
-An optimal pattern for selectors is to break them up into two functions: one for the interface, and a second memoized function for the calculations. The previous example would be re-written like this:
+An optimal pattern for selectors is to break them up into two functions: one for the interface, and a second memoized function for the calculations. The previous selector would be better written like this:
 
 ```javascript
 /*
-* GOOD - computations only happen when state changes
+* todos selector - computations only happen when state changes
 */
+
 import memoizerific from 'memoizerific';
 import { state } from 'todo-redux-state';
 
@@ -304,5 +309,7 @@ export const selectTodos = memoizerific(1)((todos) => {
 });
 ```
 
-Computations are moved to a separate memoized function that only runs when `todos` have changed, otherwise it instantly returns the cached result. Additionally, since cached results refer to the exact same object, they can be used later on in the view to minimize re-renders.
+Computations are moved to a separate memoized function that only runs when `todos` have changed, otherwise it  returns the cached result. Additionally, since cached results refer to the exact same object, they can be used later on in the view to minimize re-renders.
 
+### Conclusion
+Breaking apart a ui into multiple projects in multiple repos that leverage structured frameworks like react and redux, offers tremendous advantages in architecture, workflow and maintainability. 

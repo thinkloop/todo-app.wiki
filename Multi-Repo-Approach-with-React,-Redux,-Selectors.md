@@ -245,7 +245,7 @@ But the view required an array of todos like this:
 ]
 ```
 
-Our selector would take the relevant state and transform it into the final form the view requires:
+Our selector would take the relevant state and transform it into the final shape for the view:
 
 ```javascript
 import { state } from 'todo-redux-state';
@@ -265,36 +265,14 @@ export default function () {
 }
 ```
 
-Whenever the view (or other selectors) need the list of todos, they invoke the selector and the latest structure is returned. Since the selector is a function, it will always generate up to date structures, even when underlying state changes. Similarly, given the same state, the selector will always return the same value.
+Whenever the selector is called, the function reruns and returns the correct value, even if the underlying state has changed. Similarly, given the same state, a selector will always return the same value.
 
-Sometimes selectors become popular and get called many times between state changes (by ui elements or other selectors). Every time they are called, they re-run and re-calculate using the same underlying state, returning the same results. With expensive selectors, this can quickly start to degrade the app. A common example would be the selector that returns the app's main list of "things" (todos, books, cars, movies, ...). This often involves transforming, sorting, filtering, and paginating a large set of data - not stuff you want running multiple times a frame:
+#### Memoization
+Since state should **never** store derived or calculated values, a lot of the final data depends on calculations in selectors. Sometimes those calculations can be expensive, and sometimes selectors are called multiple times between state changes. This causes situations where expensive calculations are executed over and over to return the same values - which can quickly degrade an app.
 
-```javascript
-/*
-* BAD - this selector is expensive and re-computes every time it is called
-*/
+What would be better is if selectors cached results for the same state. In computer science this is called [memoization](https://github.com/thinkloop/memoizerific): "the process of caching function results, so that they can be returned cheaply without re-running the function when it is called again with the same arguments".
 
-import { state } from 'todo-redux-state';
-
-export default function () {
-	const { todos, searchPhrase } = state;
-	
-	return Object.keys(todos)
-				
-		// convert objects to array
-		.map(key => {
-			return { ...todos[key], id: key };
-		})
-		
-		// filter out those that do not match search phrase
-		.filter(todo => todo.description.indexOf(searchPhrase) >= 0)
-		
-		// sort
-		.sort((a, b) => a.createdDate < b.createdDate ? -1 : 1);
-}
-```
-
-What is needed is a function cache that returns the same results, given the same arguments - or what is known as [memoization](https://github.com/thinkloop/memoizerific). That way selectors can return values instantly, behaving like static properties. Since they are deterministic and purely based on state, it is very easy to memoize them. The pattern we use looks like this:
+An optimal pattern for selectors is to break them up into two functions: one for the interface, a second memoized function for the calculations. The previous example would be re-written like this:
 
 ```javascript
 /*
@@ -317,15 +295,12 @@ export default function () {
 export const selectTodos = memoizerific(1)((todos, searchPhrase) => {
 	
 	// run expensive computation
-	return Object.keys(todos)
-      .map(key => {
-      	return {
-      		...todos[key],
-      		id: key
-      	};
-      })
-      .filter(todo => todo.description.indexOf(searchPhrase))
-      .sort((a, b) => a.createdDate < b.createdDate ? -1 : 1);  
+	return Object.keys(todos).map(key => {
+		return {
+			id: key,
+			description: todos[key].description
+		};
+	});
 });
 ```
 

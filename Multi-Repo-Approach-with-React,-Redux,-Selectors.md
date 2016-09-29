@@ -44,7 +44,7 @@ Multi repo projects are projects whose various logical components are physically
 UIs are especially well-suited for a multi-repo approach. Their differing concerns also differ wildly in terms of logistics. Consider the contrasting requirements between view and state when it comes to:
 
 - testing methodology (unit vs ui)
-- project dependencies (react & display libs vs redux & data libs)
+- project dependencies (display libs vs data libs)
 - required skill-sets (html-css vs js)
 - build and deploy processes
 - folder structures

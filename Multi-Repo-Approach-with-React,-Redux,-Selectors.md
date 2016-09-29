@@ -164,6 +164,7 @@ There are no backend services, or state containers or ajax requests or business 
 - component logic is limited to display concerns
 - components are generalized and reusable for multiple purposes
 - components can be developed with a smaller display-specific skill set
+- components can have their own tests, dependencies and project structure
 
 Some tips to maintain clean interfaces:
 
@@ -185,6 +186,7 @@ Redux is a state container. It is unrelated to views, or react, and can be used 
 - state remains flat, flexible and easily transformable into different shapes for varying uses
 - state can be developed with a smaller skill set, independent of views
 - state can be versioned and iterated independently of views
+- state can have its own tests, dependencies and project structure
 
 The state repo exports a simple interface that includes the following properties:
 

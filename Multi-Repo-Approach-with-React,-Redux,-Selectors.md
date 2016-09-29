@@ -224,7 +224,7 @@ The state container has no views or ui. It must be developed programmatically us
 - name things relative to the domain, not visual elements: "addTodo" instead of "onClickButton"
 
 ### Repo 3 of 3: Integration (Selectors)
-Now that we have the two pillars of an app in beautiful, maintainable, and decoupled forms, how do we combine them into an actual functioning app? How do we take the simple, flat, shallow state and use it to power views that demands rich, hierarchical, nested data?
+Now that we have the two pillars of an app in beautiful, maintainable, and decoupled forms, how do we combine them into an actual functioning app? How do we take simple, flat, shallow state and use it to power views that demand rich, hierarchical, nested data?
 
 #### Selectors, the unsung hero of app development
 Selectors are functions that take state (nothing else), and return view-specific structures. For example, say our state had a collection of todos like this:
@@ -331,13 +331,3 @@ export const selectTodos = memoizerific(1)((todos, searchPhrase) => {
 
 Computations are moved to a separate memoized function that only runs when `todos` or `searchPhrase` have changed, otherwise it instantly returns the cached result. Additionally, since cached results refer to the exact same object, they can be compared cheaply in react using strict equality to minimize re-renders.
 
-### Run
-
-To run it, clone the repo and start the webserver:
-
-```
-> git clone https://github.com/thinkloop/todo-app
-> npm start
-
-// open localhost url
-```

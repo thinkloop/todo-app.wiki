@@ -215,7 +215,7 @@ actions.todos.removeTodo('3');
 
 As each action completes, the `subscribe` callback is invoked logging the latest state to console.
 
-The state container has no views or ui. It must be developed programmatically using tests and other console-based tools. This allows it to be focused on its primary function of exporting maximally flexible and minimal state, able to fulfill the needs of potentially many implementations. Guidelines:
+The state container has no views or ui. It must be developed programmatically using tests and other console-based tools. This allows it to be focused on its primary function of producing flexible and minimal state that can fulfill the needs of potentially many implementations. Guidelines:
 
 - state should be flat, shallow, normalized, and flexible
 - prefer objects over arrays
@@ -224,6 +224,5 @@ The state container has no views or ui. It must be developed programmatically us
 - name things relative to the domain, not visual elements: "addTodo" instead of "onClickButton"
 
 ### Repo 3 of 3: Integration (Selectors)
-
-Now that we have the pillars of an app in the form of an independent view and independent state, how do we combine them into an actual functioning app? More specifically, how do we populate a view that requires rich, hierarchical, nested data, when all we have is a state container that provides simple, flat, shallow data? 
+Now that we have the two pillars of view and state in a beautiful, maintainable, decoupled form, how do we combine them into an actual functioning app? How do we take simple, flat, shallow state and use it to power a view that demands rich, hierarchical, nested data? The answer: **selectors**.
 

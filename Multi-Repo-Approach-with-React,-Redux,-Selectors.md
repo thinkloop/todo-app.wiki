@@ -270,7 +270,7 @@ Whenever the selector is called, the function reruns and returns the correct val
 #### Memoization
 Since state should **never** store derived or calculated values, a lot of the final data depends on calculations in selectors. Sometimes those calculations can be expensive, and sometimes selectors are called multiple times between state changes. This causes situations where expensive calculations are executed over and over to return the same values - which can quickly degrade an app.
 
-What would be better is if selectors cached results given the same state. In computer science this is called [memoization](https://github.com/thinkloop/memoizerific): "the process of caching function results, so that they can be returned cheaply without re-running the function when it is called again with the same arguments".
+What would be better is if selectors cached results when given the same state. In computer science this is called [memoization](https://github.com/thinkloop/memoizerific): "the process of caching function results, so that they can be returned cheaply without re-running the function when it is called again with the same arguments".
 
 An optimal pattern for selectors is to break them up into two functions: one for the interface, and a second memoized function for the calculations. The previous example would be re-written like this:
 

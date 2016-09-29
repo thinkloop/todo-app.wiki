@@ -226,7 +226,7 @@ The state container has no views or ui. It must be developed programmatically us
 ### Repo 3 of 3: Integration (Selectors)
 Now that we have the two pillars of an app in beautiful, maintainable, and decoupled forms, how do we combine them into an actual functioning app? How do we take simple, flat, shallow state and use it to power views that demand rich, hierarchical, nested data?
 
-#### Selectors, the unsung hero of app development
+#### Selectors: the unsung hero of app development
 Selectors are functions that take state (nothing else), and return view-specific structures. For example, say our state had a collection of todos like this:
 
 ```json

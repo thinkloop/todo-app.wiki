@@ -66,7 +66,7 @@ See a complete example of a 3-repo todo app on github:
 ### Repo 1 of 3: View (React Components)
 React, and other component-based view frameworks, enable the development of encapsulated data-driven ui elements that can be composed into a single, exportable top-level component. They make it easy to share an entire view contained within a repo. 
 
-This is how the todo view repo [exports its interface](https://github.com/thinkloop/todo-react-components/blob/master/src/todo-react-components.js):
+This is how the [todo view](https://github.com/thinkloop/todo-react-components) repo [exports its interface](https://github.com/thinkloop/todo-react-components/blob/master/src/todo-react-components.js):
 
 ```javascript
 import component from './component';

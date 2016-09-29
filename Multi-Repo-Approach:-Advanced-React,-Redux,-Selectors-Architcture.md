@@ -148,7 +148,7 @@ There are no backend services, or state containers or ajax requests or business 
 - components are generalized and reusable for multiple purposes
 - components can be developed with a smaller display-specific skill set
 
-Some additional tips to maintain clean interfaces:
+Some tips to maintain clean interfaces:
 
 - de-structure objects into individual props as you descend down the hierarchy tree
 - group inner component interfaces into higher-level objects as you climb up the hierarchy tree
